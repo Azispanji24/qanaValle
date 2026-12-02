@@ -3,17 +3,61 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/i18n/context';
 import { PosterButton } from '@/components/ui/PosterButton';
+import LanyardBadge from '@/components/ui/lanyard-badge';
+import {
+  QanavalleCardBack,
+  QanavalleCardFront,
+} from '@/components/ui/QanavalleIdCardFaces';
 
 const HeroPosterCanvas = lazy(
   () => import('@/components/three/HeroPosterCanvas')
 );
 
-const CHARACTER_SRC = `${import.meta.env.BASE_URL}assets/posters/hero-character.webp`;
+function useResponsiveBadgeMetrics() {
+  const [metrics, setMetrics] = useState<{
+    isMobile: boolean;
+    cardWidth: number;
+    height: string;
+  }>(() => {
+    if (typeof window === 'undefined') {
+      return { isMobile: false, cardWidth: 230, height: '620px' };
+    }
+    if (window.innerWidth < 640) {
+      return { isMobile: true, cardWidth: 162, height: '320px' };
+    }
+    if (window.innerWidth < 768) {
+      return { isMobile: true, cardWidth: 186, height: '360px' };
+    }
+    if (window.innerWidth < 1280) {
+      return { isMobile: false, cardWidth: 220, height: '580px' };
+    }
+    return { isMobile: false, cardWidth: 252, height: '650px' };
+  });
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth < 640) {
+        setMetrics({ isMobile: true, cardWidth: 162, height: '320px' });
+      } else if (window.innerWidth < 768) {
+        setMetrics({ isMobile: true, cardWidth: 186, height: '360px' });
+      } else if (window.innerWidth < 1280) {
+        setMetrics({ isMobile: false, cardWidth: 220, height: '580px' });
+      } else {
+        setMetrics({ isMobile: false, cardWidth: 252, height: '650px' });
+      }
+    };
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  return metrics;
+}
 
 export function HeroSection() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const badgeMetrics = useResponsiveBadgeMetrics();
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -46,86 +90,58 @@ export function HeroSection() {
         <HeroPosterCanvas ariaLabel={t.a11y.heroCanvasLabel} />
       </Suspense>
 
-      {/* Top Editorial Registration Bar */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-4 pt-3 font-mono text-[10px] font-bold tracking-[0.18em] text-[#F4F0E8]/90 uppercase sm:px-6 sm:text-[11px] lg:px-8">
-        <span>{t.hero.editionTag}</span>
-        <span className="hidden sm:inline">{t.hero.locationLabel}</span>
-      </div>
-
       {/* Main Poster Stage */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-6 pt-3 sm:px-6 lg:px-8 lg:pb-10 lg:pt-4">
-        {/* DOMINANT FULL-WIDTH TYPOGRAPHY: QANAVALLE (100% Legible, Zero Clipping) */}
-        <div
-          className="relative select-none"
-          style={{
-            transform: prefersReducedMotion
-              ? undefined
-              : `translate3d(${parallax.x * -7}px, ${parallax.y * -4}px, 0)`,
-            transition: 'transform 160ms ease-out',
-          }}
-        >
-          <div className="mb-1 flex items-center justify-between font-mono text-[10px] font-bold tracking-[0.2em] text-[#F5E900] uppercase sm:text-xs">
-            <span>QNV // 01</span>
-            <span>DIGITAL POSTER EXHIBITION</span>
-          </div>
-
-          <div
-            aria-label="QANAVALLE"
-            className="w-full text-center font-poster text-[18.2vw] leading-[0.84] tracking-[-0.025em] text-[#F5E900] uppercase drop-shadow-[0_6px_0_rgba(17,17,17,0.35)] sm:text-[16.8vw] md:text-[16.2vw] lg:text-left lg:text-[14.8vw] xl:text-[13.2rem]"
-          >
-            QANAVALLE
-          </div>
-        </div>
-
-        {/* LAYERED FOREGROUND COMPOSITION:
-            - Mobile (<768px): Centered character cleanly below QANAVALLE, compact headline + side-by-side touch CTAs
-            - Tablet/Desktop (768px+): Left editorial copy & CTAs clear below QANAVALLE, Right character focal point */}
-        <div className="relative mt-3 grid items-end gap-5 sm:mt-4 md:mt-5 md:grid-cols-12 md:gap-6 lg:mt-4">
-          {/* New Hero Character Focal Point (460x1024 RGBA proportional cutout) */}
-          <div className="order-1 flex justify-center md:order-2 md:col-span-5 md:justify-end lg:col-span-6 lg:pr-6">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex justify-center md:-mt-6 lg:-mt-14 xl:-mt-16"
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-8 pt-2 sm:px-6 lg:px-8 lg:pb-10 lg:pt-4">
+        <div className="grid w-full items-center gap-6 md:grid-cols-12 md:gap-4">
+          {/* LEFT / MAIN EDITORIAL TYPOGRAPHY COLUMN */}
+          <div className="order-1 flex flex-col items-start md:col-span-7 lg:col-span-7">
+            {/* Dominant QANAVALLE Display Monolith (100% Readable, Zero Overlap) */}
+            <div
+              className="w-full select-none"
               style={{
                 transform: prefersReducedMotion
                   ? undefined
-                  : `translate3d(${parallax.x * 12}px, ${parallax.y * 8}px, 0)`,
-                transition: 'transform 140ms ease-out',
+                  : `translate3d(${parallax.x * -6}px, ${parallax.y * -4}px, 0)`,
+                transition: 'transform 160ms ease-out',
               }}
             >
-              {/* Soft dark backdrop contrast aura behind suit for sharp edge separation */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-4 top-[10%] bottom-[12%] -z-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.52)_0%,transparent_72%)] blur-xl"
-              />
+                aria-label="QANAVALLE"
+                className="w-full text-center font-poster text-[18.2vw] leading-[0.84] tracking-[-0.025em] text-[#F5E900] uppercase drop-shadow-[0_6px_0_rgba(17,17,17,0.35)] sm:text-[16.4vw] md:text-left md:text-[9.6vw] lg:text-[9.8vw] xl:text-[8.8rem]"
+              >
+                QANAVALLE
+              </div>
+            </div>
 
-              {/* Grounded elliptical contact shadow on the yellow perspective floor */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2 left-1/2 -z-10 h-5 w-36 -translate-x-1/2 rounded-full bg-[#111111]/80 blur-sm sm:w-44"
-              />
+            {/* Interactive Lanyard ID Card on MOBILE (<768px): placed cleanly between QANAVALLE and Headline */}
+            {badgeMetrics.isMobile && (
+              <div className="mt-2 mb-4 w-full">
+                <LanyardBadge
+                  cardWidth={badgeMetrics.cardWidth}
+                  height={badgeMetrics.height}
+                  strapText="QANAVALLE"
+                  strapLabel="STUDIO"
+                  strapColor="#111111"
+                  inkColor="#F5E900"
+                  flipLabels={
+                    lang === 'id'
+                      ? { showFront: 'DEPAN', showBack: 'BALIK' }
+                      : { showFront: 'FRONT', showBack: 'FLIP' }
+                  }
+                  front={<QanavalleCardFront lang={lang} />}
+                  back={<QanavalleCardBack lang={lang} />}
+                />
+              </div>
+            )}
 
-              <img
-                src={CHARACTER_SRC}
-                alt="Qanavalle hero tactical character standing in crossed-leg pose"
-                width={460}
-                height={1024}
-                className="relative z-10 h-[235px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(17,17,17,0.65)] sm:h-[300px] md:h-[390px] lg:h-[430px] xl:h-[490px]"
-              />
-            </motion.div>
-          </div>
-
-          {/* Editorial Poster Headline & Conversion Actions (Clear below QANAVALLE baseline) */}
-          <div className="order-2 flex flex-col items-start md:order-1 md:col-span-7 md:pb-2 lg:col-span-6 lg:pb-4">
+            {/* Editorial Headline Box cleanly BELOW QANAVALLE */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-block border-2 border-[#111111] bg-[#111111] px-4 py-3 shadow-[5px_5px_0_#F5E900] sm:px-6 sm:py-5 md:shadow-[6px_6px_0_#F5E900]"
+              className="mt-3 inline-block border-2 border-[#111111] bg-[#111111] px-4 py-3 shadow-[5px_5px_0_#F5E900] sm:mt-5 sm:px-6 sm:py-5 md:shadow-[6px_6px_0_#F5E900]"
             >
-              <h1 className="font-poster text-[2.25rem] leading-[0.9] tracking-[-0.02em] text-[#F4F0E8] uppercase sm:text-5xl md:text-[3.4rem] lg:text-[4rem] xl:text-[4.35rem]">
+              <h1 className="font-poster text-[2.25rem] leading-[0.9] tracking-[-0.02em] text-[#F4F0E8] uppercase sm:text-5xl md:text-[3.25rem] lg:text-[4rem] xl:text-[4.35rem]">
                 <span className="block">{t.hero.headlineWord1}</span>
                 <span className="block text-[#F5E900]">{t.hero.headlineWord2}</span>
                 <span className="block">{t.hero.headlineWord3}</span>
@@ -136,7 +152,7 @@ export function HeroSection() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="mt-3.5 max-w-md border-l-4 border-[#F5E900] bg-[#111111]/88 px-3.5 py-2 text-xs font-medium leading-relaxed text-[#F4F0E8] sm:mt-5 sm:px-4 sm:py-2.5 sm:text-base"
+              className="mt-4 max-w-md border-l-4 border-[#F5E900] bg-[#111111]/88 px-3.5 py-2 text-xs font-medium leading-relaxed text-[#F4F0E8] sm:mt-5 sm:px-4 sm:py-2.5 sm:text-base"
             >
               {t.hero.supportingCopy}
             </motion.p>
@@ -147,17 +163,25 @@ export function HeroSection() {
               transition={{ duration: 0.55, delay: 0.28 }}
               className="mt-4 flex w-full flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-4"
             >
-              <PosterButton href="#contact" variant="yellow" className="min-h-[44px] px-4 py-2.5 sm:px-6 sm:py-3.5">
+              <PosterButton
+                href="#contact"
+                variant="yellow"
+                className="min-h-[44px] px-4 py-2.5 sm:px-6 sm:py-3.5"
+              >
                 <span>{t.hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </PosterButton>
-              <PosterButton href="#works" variant="paper" className="min-h-[44px] px-4 py-2.5 sm:px-6 sm:py-3.5">
+              <PosterButton
+                href="#works"
+                variant="paper"
+                className="min-h-[44px] px-4 py-2.5 sm:px-6 sm:py-3.5"
+              >
                 <span>{t.hero.secondaryCta}</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </PosterButton>
             </motion.div>
 
-            <div className="mt-3.5 inline-block sm:mt-5">
+            <div className="mt-4 inline-block sm:mt-5">
               <a
                 href="#works"
                 className="inline-block border border-[#F4F0E8]/25 bg-[#111111] px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.18em] text-[#F5E900] uppercase transition-colors hover:bg-[#F5E900] hover:text-[#111111] sm:text-[11px]"
@@ -166,6 +190,29 @@ export function HeroSection() {
               </a>
             </div>
           </div>
+
+          {/* RIGHT COLUMN DESKTOP/TABLET (md+): Interactive Hanging QANAVALLE Lanyard ID Card */}
+          {!badgeMetrics.isMobile && (
+            <div className="md:order-2 md:col-span-5 lg:col-span-5">
+              <div className="relative -mt-20">
+                <LanyardBadge
+                  cardWidth={badgeMetrics.cardWidth}
+                  height={badgeMetrics.height}
+                  strapText="QANAVALLE"
+                  strapLabel="STUDIO"
+                  strapColor="#111111"
+                  inkColor="#F5E900"
+                  flipLabels={
+                    lang === 'id'
+                      ? { showFront: 'DEPAN', showBack: 'BALIK' }
+                      : { showFront: 'FRONT', showBack: 'FLIP' }
+                  }
+                  front={<QanavalleCardFront lang={lang} />}
+                  back={<QanavalleCardBack lang={lang} />}
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
