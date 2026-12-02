@@ -578,10 +578,12 @@ export default function LanyardBadge({
     position: 'absolute',
     inset: 0,
     borderRadius: Math.round(cw * 0.055),
+    border: '3px solid #111111',
+    boxSizing: 'border-box',
     overflow: 'hidden',
     backfaceVisibility: 'hidden',
     WebkitBackfaceVisibility: 'hidden',
-    boxShadow: '0 22px 45px -12px rgba(0,0,0,0.65), 0 3px 8px rgba(0,0,0,0.35)',
+    boxShadow: '0 22px 45px -12px rgba(0,0,0,0.68), 0 4px 10px rgba(0,0,0,0.4)',
   };
 
   const shade = (

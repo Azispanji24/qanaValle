@@ -95,7 +95,7 @@ export function HeroSection() {
         <div className="grid w-full items-center gap-6 md:grid-cols-12 md:gap-4">
           {/* LEFT / MAIN EDITORIAL TYPOGRAPHY COLUMN */}
           <div className="order-1 flex flex-col items-start md:col-span-7 lg:col-span-7">
-            {/* Dominant QANAVALLE Display Monolith (100% Readable, Zero Overlap) */}
+            {/* Dominant QANAVALLE Display Monolith (100% Readable, Larger Left Presence) */}
             <div
               className="w-full select-none"
               style={{
@@ -107,7 +107,7 @@ export function HeroSection() {
             >
               <div
                 aria-label="QANAVALLE"
-                className="w-full text-center font-poster text-[18.2vw] leading-[0.84] tracking-[-0.025em] text-[#F5E900] uppercase drop-shadow-[0_6px_0_rgba(17,17,17,0.35)] sm:text-[16.4vw] md:text-left md:text-[9.6vw] lg:text-[9.8vw] xl:text-[8.8rem]"
+                className="w-full text-center font-poster text-[18.4vw] leading-[0.82] tracking-[-0.025em] text-[#F5E900] uppercase drop-shadow-[0_6px_0_rgba(17,17,17,0.38)] sm:text-[16.8vw] md:text-left md:text-[10.8vw] lg:text-[11vw] xl:text-[10.2rem]"
               >
                 QANAVALLE
               </div>
@@ -123,11 +123,7 @@ export function HeroSection() {
                   strapLabel="STUDIO"
                   strapColor="#111111"
                   inkColor="#F5E900"
-                  flipLabels={
-                    lang === 'id'
-                      ? { showFront: 'DEPAN', showBack: 'BALIK' }
-                      : { showFront: 'FRONT', showBack: 'FLIP' }
-                  }
+                  flipButton={false}
                   front={<QanavalleCardFront lang={lang} />}
                   back={<QanavalleCardBack lang={lang} />}
                 />
@@ -139,23 +135,30 @@ export function HeroSection() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 inline-block border-2 border-[#111111] bg-[#111111] px-4 py-3 shadow-[5px_5px_0_#F5E900] sm:mt-5 sm:px-6 sm:py-5 md:shadow-[6px_6px_0_#F5E900]"
+              className="mt-3 inline-block border-2 border-[#111111] bg-[#111111] px-5 py-3.5 shadow-[6px_6px_0_#F5E900] sm:mt-4 sm:px-7 sm:py-5 md:shadow-[8px_8px_0_#F5E900]"
             >
-              <h1 className="font-poster text-[2.25rem] leading-[0.9] tracking-[-0.02em] text-[#F4F0E8] uppercase sm:text-5xl md:text-[3.25rem] lg:text-[4rem] xl:text-[4.35rem]">
+              <h1 className="font-poster text-[2.65rem] leading-[0.88] tracking-[-0.02em] text-[#F4F0E8] uppercase sm:text-6xl md:text-[3.75rem] lg:text-[4.65rem] xl:text-[5.25rem]">
                 <span className="block">{t.hero.headlineWord1}</span>
                 <span className="block text-[#F5E900]">{t.hero.headlineWord2}</span>
                 <span className="block">{t.hero.headlineWord3}</span>
               </h1>
             </motion.div>
 
-            <motion.p
+            {/* Redesigned Editorial Poster Copy Block */}
+            <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="mt-4 max-w-md border-l-4 border-[#F5E900] bg-[#111111]/88 px-3.5 py-2 text-xs font-medium leading-relaxed text-[#F4F0E8] sm:mt-5 sm:px-4 sm:py-2.5 sm:text-base"
+              className="mt-4 max-w-lg border-2 border-[#111111] bg-[#F4F0E8] p-3.5 text-[#111111] shadow-[5px_5px_0_#111111] sm:mt-5 sm:px-5 sm:py-4"
             >
-              {t.hero.supportingCopy}
-            </motion.p>
+              <div className="mb-1.5 flex items-center justify-between border-b border-[#111111]/20 pb-1.5 font-mono text-[9px] font-bold tracking-[0.2em] text-[#9E1022] uppercase sm:text-[10px]">
+                <span>QNV // POINT OF VIEW</span>
+                <span>01</span>
+              </div>
+              <p className="font-display text-sm font-bold leading-snug tracking-tight text-[#111111] sm:text-base md:text-lg">
+                {t.hero.supportingCopy}
+              </p>
+            </motion.div>
 
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
@@ -202,11 +205,7 @@ export function HeroSection() {
                   strapLabel="STUDIO"
                   strapColor="#111111"
                   inkColor="#F5E900"
-                  flipLabels={
-                    lang === 'id'
-                      ? { showFront: 'DEPAN', showBack: 'BALIK' }
-                      : { showFront: 'FRONT', showBack: 'FLIP' }
-                  }
+                  flipButton={false}
                   front={<QanavalleCardFront lang={lang} />}
                   back={<QanavalleCardBack lang={lang} />}
                 />

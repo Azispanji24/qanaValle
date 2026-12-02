@@ -8,8 +8,8 @@ interface CardFaceProps {
 
 export function QanavalleCardFront({ lang }: CardFaceProps) {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden border-[3px] border-[#111111] bg-[#9E1022] text-[#F4F0E8]">
-      {/* Halftone & grain layer matching Qanavalle poster identity */}
+    <div className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#9E1022] text-[#F4F0E8]">
+      {/* Halftone & radial depth matching Qanavalle poster identity */}
       <div
         aria-hidden="true"
         className="poster-halftone-light pointer-events-none absolute inset-0 opacity-60"
@@ -19,25 +19,11 @@ export function QanavalleCardFront({ lang }: CardFaceProps) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,#D71935_0%,#9E1022_62%,#540610_100%)] opacity-85"
       />
 
-      {/* Top slot clearance & vertical monolith QANAVALLE backdrop inside card */}
-      <div className="relative z-10 px-2.5 pt-6 sm:px-3 sm:pt-7">
-        <div className="flex items-center justify-between font-mono text-[7px] font-bold tracking-[0.14em] text-[#F5E900] uppercase sm:text-[8px] sm:tracking-[0.18em]">
-          <span>QNV // PASS 01</span>
-          <span>CREATIVE</span>
-        </div>
-        <div
-          aria-hidden="true"
-          className="mt-0.5 text-center font-poster text-[27px] leading-[0.84] tracking-[-0.02em] text-[#F5E900] uppercase select-none md:text-[36px] xl:text-[40px]"
-        >
-          QANAVALLE
-        </div>
-      </div>
-
       {/* Deadpool close-up character filling edge-to-edge left & right inside card */}
-      <div className="pointer-events-none relative z-10 -mt-1 flex flex-1 items-end justify-center overflow-hidden">
+      <div className="pointer-events-none relative z-10 flex flex-1 items-end justify-center overflow-hidden pt-7">
         <div
           aria-hidden="true"
-          className="absolute inset-x-2 bottom-0 top-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.55)_0%,transparent_70%)] blur-md"
+          className="absolute inset-x-2 bottom-0 top-6 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.55)_0%,transparent_70%)] blur-md"
         />
         <img
           src={CHARACTER_SRC}
@@ -45,7 +31,7 @@ export function QanavalleCardFront({ lang }: CardFaceProps) {
           width={736}
           height={725}
           draggable={false}
-          className="relative z-10 h-auto w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(17,17,17,0.85)]"
+          className="relative z-10 h-auto max-h-full w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(17,17,17,0.85)]"
         />
       </div>
 
@@ -69,7 +55,7 @@ export function QanavalleCardFront({ lang }: CardFaceProps) {
 
 export function QanavalleCardBack({ lang }: CardFaceProps) {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden border-[3px] border-[#111111] bg-[#F4F0E8] p-3.5 text-[#111111]">
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#F4F0E8] p-3.5 text-[#111111]">
       <div
         aria-hidden="true"
         className="poster-halftone pointer-events-none absolute inset-0 opacity-30"
