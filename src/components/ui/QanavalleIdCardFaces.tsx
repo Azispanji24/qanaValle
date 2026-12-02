@@ -1,6 +1,6 @@
 import type { Language } from '@/types';
 
-const CHARACTER_SRC = `${import.meta.env.BASE_URL}assets/posters/hero-character.webp`;
+const CHARACTER_SRC = `${import.meta.env.BASE_URL}assets/posters/id-card-character.webp`;
 
 interface CardFaceProps {
   lang: Language;
@@ -33,19 +33,19 @@ export function QanavalleCardFront({ lang }: CardFaceProps) {
         </div>
       </div>
 
-      {/* Deadpool character framed proportionally inside the card */}
-      <div className="pointer-events-none relative z-10 -mt-3 flex flex-1 items-end justify-center overflow-hidden px-2">
+      {/* Deadpool close-up character framed proportionally inside the card */}
+      <div className="pointer-events-none relative z-10 -mt-1 flex flex-1 items-end justify-center overflow-hidden px-1">
         <div
           aria-hidden="true"
-          className="absolute inset-x-6 bottom-2 top-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.55)_0%,transparent_70%)] blur-md"
+          className="absolute inset-x-4 bottom-0 top-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.55)_0%,transparent_70%)] blur-md"
         />
         <img
           src={CHARACTER_SRC}
-          alt="Qanavalle ID Card character"
-          width={460}
-          height={1024}
+          alt="Qanavalle ID Card character making a heart gesture"
+          width={736}
+          height={725}
           draggable={false}
-          className="relative z-10 h-[96%] w-auto object-contain object-bottom drop-shadow-[0_10px_18px_rgba(17,17,17,0.85)]"
+          className="relative z-10 max-h-full w-[94%] object-contain object-bottom drop-shadow-[0_10px_18px_rgba(17,17,17,0.85)]"
         />
       </div>
 

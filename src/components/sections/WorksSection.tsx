@@ -7,6 +7,8 @@ import { cn } from '@/utils/cn';
 import { MaskReveal } from '@/components/ui/MaskReveal';
 import { ProjectModal } from './ProjectModal';
 
+const RECLINING_CHARACTER_SRC = `${import.meta.env.BASE_URL}assets/posters/works-reclining-character.webp`;
+
 export function WorksSection() {
   const { lang, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] =
@@ -47,7 +49,21 @@ export function WorksSection() {
             <div className="font-mono text-xs font-bold tracking-[0.2em] text-[#9E1022] uppercase">
               {t.works.folio} — {t.works.label}
             </div>
-            <h2 className="mt-3 font-poster text-5xl leading-[0.9] tracking-[-0.02em] text-[#111111] uppercase sm:text-7xl lg:text-8xl">
+            {/* Reclining character resting right on top of KARYA PILIHAN. */}
+            <div className="relative mt-4 -mb-0.5 inline-block sm:-mb-1.5 lg:-mb-2">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-4 bottom-0 h-2.5 rounded-full bg-[#111111]/35 blur-[3px]"
+              />
+              <img
+                src={RECLINING_CHARACTER_SRC}
+                alt="Reclining character resting above Karya Pilihan heading"
+                width={725}
+                height={178}
+                className="relative z-10 h-auto w-[230px] object-contain drop-shadow-[0_4px_8px_rgba(17,17,17,0.3)] sm:w-[310px] lg:w-[380px]"
+              />
+            </div>
+            <h2 className="relative z-0 font-poster text-5xl leading-[0.9] tracking-[-0.02em] text-[#111111] uppercase sm:text-7xl lg:text-8xl">
               {t.works.title}
             </h2>
             <p className="mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#111111]/75 sm:text-base">
