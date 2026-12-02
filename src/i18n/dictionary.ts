@@ -15,53 +15,28 @@ export interface TranslationDictionary {
   };
   nav: {
     home: string;
-    services: string;
     works: string;
+    services: string;
+    studio: string;
     process: string;
     pricing: string;
-    about: string;
     contact: string;
     cta: string;
   };
   hero: {
-    eyebrow: string;
-    tagline: string;
-    headlineLine1: string;
-    headlineLine2: string;
-    headlineAccent: string;
+    editionTag: string;
+    locationLabel: string;
+    headlineWord1: string;
+    headlineWord2: string;
+    headlineWord3: string;
     supportingCopy: string;
     primaryCta: string;
     secondaryCta: string;
-    scrollIndicator: string;
-    interactiveHint: string;
-  };
-  capabilities: {
-    label: string;
-    items: string[];
-  };
-  about: {
-    index: string;
-    label: string;
-    title: string;
-    narrative: string;
-    secondaryNarrative: string;
-    audienceHeading: string;
-    audiences: {
-      title: string;
-      detail: string;
-    }[];
-  };
-  services: {
-    index: string;
-    label: string;
-    title: string;
-    subtitle: string;
-    idealForLabel: string;
-    deliverablesLabel: string;
-    consultCta: string;
+    scrollTag: string;
+    marqueeItems: string[];
   };
   works: {
-    index: string;
+    folio: string;
     label: string;
     title: string;
     subtitle: string;
@@ -70,7 +45,9 @@ export interface TranslationDictionary {
     filterBusiness: string;
     filterLanding: string;
     filterPortfolio: string;
+    featuredTag: string;
     viewProject: string;
+    archiveTitle: string;
     liveAvailable: string;
     localVerified: string;
     modalTechLabel: string;
@@ -80,33 +57,52 @@ export interface TranslationDictionary {
     modalNoLiveNote: string;
     modalConsultSimilar: string;
   };
-  process: {
-    index: string;
+  services: {
+    folio: string;
     label: string;
     title: string;
     subtitle: string;
+    idealForLabel: string;
+    deliverablesLabel: string;
+    consultCta: string;
+  };
+  studio: {
+    folio: string;
+    label: string;
+    stampTop: string;
+    stampBottom: string;
+    headline: string;
+    manifesto: string;
+    pillars: {
+      code: string;
+      title: string;
+      copy: string;
+    }[];
+  };
+  process: {
+    folio: string;
+    label: string;
+    title: string;
     deliverablePrefix: string;
   };
   pricing: {
-    index: string;
+    folio: string;
     label: string;
-    title: string;
     badge: string;
-    entryPrefix: string;
-    entryAmount: string;
-    entryCaption: string;
-    clarityNote: string;
-    factorsTitle: string;
+    prefix: string;
+    amount: string;
+    note: string;
+    scopeTitle: string;
     cta: string;
-    ctaSubtext: string;
   };
   contact: {
-    index: string;
+    folio: string;
     label: string;
-    headline: string;
+    headlineLine1: string;
+    headlineLine2: string;
+    headlineLine3: string;
     subtitle: string;
-    whatsappCardTitle: string;
-    whatsappCardDesc: string;
+    whatsappDirectLabel: string;
     whatsappDirectBtn: string;
     copyNumber: string;
     copiedNumber: string;
@@ -129,12 +125,11 @@ export interface TranslationDictionary {
     budgetOptions: string[];
   };
   footer: {
+    edition: string;
     description: string;
     navTitle: string;
     servicesTitle: string;
     contactTitle: string;
-    whatsappLabel: string;
-    availabilityNote: string;
     rights: string;
   };
 }
@@ -142,377 +137,347 @@ export interface TranslationDictionary {
 export const DICTIONARY: Record<Language, TranslationDictionary> = {
   id: {
     meta: {
-      title: 'Qanavalle — Studio Digital & Jasa Pembuatan Website Profesional',
+      title: 'QANAVALLE — Experimental Digital Studio & Web Experiences',
       description:
-        'Qanavalle adalah studio kreatif digital independen yang merancang dan membangun website modern, landing page konversi tinggi, hingga pengalaman web interaktif 3D mulai dari Rp300.000.',
+        'Studio kreatif digital independen. Kami merancang dan membangun pengalaman digital berkarakter, tipografi eksperimental, dan website interaktif mulai dari Rp300.000.',
     },
     a11y: {
       skipToContent: 'Lewati ke konten utama',
       openMenu: 'Buka menu navigasi',
       closeMenu: 'Tutup menu navigasi',
       switchLanguage: 'Ganti bahasa ke English',
-      heroCanvasLabel: 'Objek 3D interaktif Qanavalle yang merespons gerakan kursor',
+      heroCanvasLabel: 'Panggung poster interaktif 3D Qanavalle yang merespons kursor',
       closeModal: 'Tutup pratinjau proyek',
     },
     nav: {
       home: 'Beranda',
-      services: 'Layanan',
       works: 'Karya',
+      services: 'Layanan',
+      studio: 'Studio',
       process: 'Proses',
       pricing: 'Harga',
-      about: 'Tentang',
       contact: 'Kontak',
-      cta: 'Konsultasi WhatsApp',
+      cta: 'Mulai Proyek',
     },
     hero: {
-      eyebrow: 'STUDIO KREATIF DIGITAL INDEPENDEN',
-      tagline: 'Digital Experiences, Crafted Beyond Ordinary.',
-      headlineLine1: 'KAMI MEMBANGUN',
-      headlineLine2: 'PENGALAMAN DIGITAL',
-      headlineAccent: 'YANG MENGGERAKKAN BRAND.',
-      supportingCopy:
-        'Dari desain strategis hingga pengalaman digital interaktif, Qanavalle mengubah ide menjadi website yang bermakna.',
+      editionTag: 'EXHIBITION 01 // DIGITAL CREATIVE STUDIO',
+      locationLabel: 'IDN — INDEPENDENT',
+      headlineWord1: 'IDEAS.',
+      headlineWord2: 'DIBUAT',
+      headlineWord3: 'NYATA.',
+      supportingCopy: 'Kami merancang dan membangun pengalaman digital dengan karakter.',
       primaryCta: 'Mulai Proyek',
-      secondaryCta: 'Lihat Karya Kami',
-      scrollIndicator: 'Gulir untuk eksplorasi',
-      interactiveHint: 'Gerakkan kursor untuk berinteraksi dengan objek 3D',
-    },
-    capabilities: {
-      label: 'KAPABILITAS INTI',
-      items: [
-        'Web Design',
-        'Web Development',
-        'Interactive Experiences',
-        'Responsive Interfaces',
-        'Digital Solutions',
+      secondaryCta: 'Lihat Karya',
+      scrollTag: 'GULIR PAMERAN ↓',
+      marqueeItems: [
+        'EXPERIMENTAL POSTER WEB',
+        'EDITORIAL TYPOGRAPHY',
+        'INTERACTIVE 3D EXPERIENCES',
+        'QANAVALLE DIGITAL STUDIO',
+        'CUSTOM WEB ENGINEERING',
       ],
-    },
-    about: {
-      index: '01',
-      label: 'TENTANG QANAVALLE',
-      title: 'Dirancang dengan presisi, dibangun untuk berdampak.',
-      narrative:
-        'Qanavalle adalah studio kreatif digital yang berfokus membangun website melalui perpaduan desain yang terarah, pengembangan yang matang, dan interaksi yang berkesan.',
-      secondaryNarrative:
-        'Kami tidak menjual template generik. Setiap proyek dimulai dari pemahaman mendalam terhadap karakter brand, kebutuhan audiens, dan tujuan bisnis agar website Anda benar-benar bekerja sebagai aset digital yang kredibel.',
-      audienceHeading: 'SIAPA YANG KAMI BANTU',
-      audiences: [
-        {
-          title: 'UMKM & Bisnis Lokal',
-          detail: 'Meningkatkan kepercayaan pelanggan dan mempermudah konversi langsung via WhatsApp.',
-        },
-        {
-          title: 'Startup & Korporat',
-          detail: 'Antarmuka web modern berstandar internasional yang cepat, terstruktur, dan skalabel.',
-        },
-        {
-          title: 'Komunitas & Organisasi Mahasiswa',
-          detail: 'Portal informasi, publikasi kegiatan, dan identitas digital yang rapi dan mudah dikelola.',
-        },
-        {
-          title: 'Personal Brand & Profesional',
-          detail: 'Portofolio dan profil digital berkarakter kuat untuk menampilkan karya terbaik Anda.',
-        },
-      ],
-    },
-    services: {
-      index: '02',
-      label: 'LAYANAN KAMI',
-      title: 'Solusi web terkurasi untuk setiap tahap pertumbuhan.',
-      subtitle:
-        'Pilih layanan sesuai kebutuhan bisnis, organisasi, atau personal brand Anda. Setiap proyek dikembangkan responsif dan teroptimasi.',
-      idealForLabel: 'Cocok untuk',
-      deliverablesLabel: 'Cakupan utama',
-      consultCta: 'Konsultasikan Layanan Ini',
     },
     works: {
-      index: '03',
-      label: 'KARYA TERPILIH',
-      title: 'Eksplorasi nyata yang dibangun dan terverifikasi.',
+      folio: '02 // SELECTED WORKS',
+      label: 'PAMERAN KARYA TERVERIFIKASI',
+      title: 'KARYA PILIHAN.',
       subtitle:
-        'Setiap karya di bawah ini berasal langsung dari arsip proyek pengembangan lokal yang telah diaudit desain, struktur kode, dan tampilannya.',
-      filterAll: 'Semua',
-      filterInteractive: 'Interactive Experience',
-      filterBusiness: 'Website Bisnis',
-      filterLanding: 'Landing Page',
-      filterPortfolio: 'Portofolio',
-      viewProject: 'Lihat Detail',
-      liveAvailable: 'Live Preview Tersedia',
-      localVerified: 'Build Lokal Terverifikasi',
+        'Proyek nyata yang diaudit langsung dari arsip pengembangan lokal—ditampilkan sebagai poster digital independen.',
+      filterAll: 'SEMUA (6)',
+      filterInteractive: 'INTERACTIVE',
+      filterBusiness: 'BISNIS',
+      filterLanding: 'LANDING',
+      filterPortfolio: 'PORTOFOLIO',
+      featuredTag: 'POSTER PILIHAN',
+      viewProject: 'Buka Studi Kasus',
+      archiveTitle: 'INDEKS PAMERAN LAINNYA',
+      liveAvailable: 'LIVE PREVIEW',
+      localVerified: 'VERIFIED BUILD',
       modalTechLabel: 'Teknologi',
-      modalFeaturesLabel: 'Fitur Utama',
+      modalFeaturesLabel: 'Fitur Terverifikasi',
       modalStatusLabel: 'Status Proyek',
-      modalVisitLive: 'Buka Live Preview',
+      modalVisitLive: 'Kunjungi Live URL',
       modalNoLiveNote:
-        'Proyek ini merupakan build terverifikasi di lingkungan lokal tanpa domain deployment publik.',
-      modalConsultSimilar: 'Buat Website Serupa',
+        'Build lokal terverifikasi tanpa domain publik eksternal.',
+      modalConsultSimilar: 'Buat Website Serupa via WhatsApp',
+    },
+    services: {
+      folio: '03 // SERVICES',
+      label: 'KAPABILITAS & LAYANAN',
+      title: 'APA YANG KAMI BANGUN.',
+      subtitle:
+        'Klik atau arahkan kursor pada tiap baris layanan untuk melihat cakupan, audiens ideal, dan konsultasi langsung.',
+      idealForLabel: 'Cocok untuk',
+      deliverablesLabel: 'Deliverables',
+      consultCta: 'Diskusikan Layanan Ini',
+    },
+    studio: {
+      folio: '04 // STUDIO',
+      label: 'FILOSOFI STUDIO',
+      stampTop: 'LOST IN THE NOISE?',
+      stampBottom: 'CRAFTED WITH INTENT',
+      headline: 'BUKAN SEKADAR TEMPLATE.',
+      manifesto: 'Bukan sekadar website. Setiap detail punya alasan.',
+      pillars: [
+        {
+          code: 'A',
+          title: 'Pemikiran Independen',
+          copy: 'Setiap struktur halaman dan komposisi lahir dari karakter brand Anda, bukan dari template SaaS massal.',
+        },
+        {
+          code: 'B',
+          title: 'Desain Berkesadaran',
+          copy: 'Tipografi, kontras warna, ruang kosong, dan lapisan visual bekerja bersama memandu perhatian pengunjung.',
+        },
+        {
+          code: 'C',
+          title: 'Eksekusi Fungsional',
+          copy: 'Kode bersih, responsif di semua ukuran layar, cepat dimuat, dan siap mengonversi pengunjung lewat WhatsApp.',
+        },
+      ],
     },
     process: {
-      index: '04',
-      label: 'ALUR KERJA',
-      title: 'Proses terstruktur dari konsep hingga peluncuran.',
-      subtitle:
-        'Enam tahapan yang menjaga kejelasan strategi, kualitas visual, dan keandalan teknis di setiap proyek.',
-      deliverablePrefix: 'Output',
+      folio: '05 // CREATIVE PROCESS',
+      label: 'ALUR EKSEKUSI',
+      title: 'LIMA BABAK EKSEKUSI.',
+      deliverablePrefix: 'OUTPUT',
     },
     pricing: {
-      index: '05',
-      label: 'INVESTASI & HARGA',
-      title: 'Transparan, fleksibel, dan disesuaikan dengan ruang lingkup.',
-      badge: 'PENAWARAN AWAL',
-      entryPrefix: 'Solusi website mulai dari',
-      entryAmount: 'Rp300.000',
-      entryCaption:
-        'Harga Rp300.000 adalah titik awal untuk kebutuhan landing page sederhana. Untuk kebutuhan bisnis, fitur khusus, atau pengalaman interaktif kompleks, penawaran disusun secara custom sesuai ruang lingkup proyek.',
-      clarityNote:
-        'Kami tidak memaksakan paket kaku. Estimasi biaya akhir ditentukan secara transparan berdasarkan faktor berikut:',
-      factorsTitle: 'FAKTOR PENENTU BIAYA PROYEK',
-      cta: 'Diskusikan Proyek Anda',
-      ctaSubtext: 'Konsultasi awal gratis via WhatsApp tanpa komitmen.',
+      folio: '06 // PRICING',
+      label: 'INVESTASI PROYEK',
+      badge: 'TITIK AWAL',
+      prefix: 'Mulai dari',
+      amount: 'Rp300.000',
+      note: 'Rp300.000 adalah harga awal untuk kebutuhan landing page sederhana. Biaya akhir disesuaikan secara transparan berdasarkan ruang lingkup, jumlah halaman, kompleksitas desain/interaksi, dan fitur yang dibutuhkan.',
+      scopeTitle: 'DITENTUKAN OLEH RUANG LINGKUP · HALAMAN · KOMPLEKSITAS · FUNGSIONALITAS',
+      cta: 'MARI DISKUSIKAN PROYEK ANDA',
     },
     contact: {
-      index: '06',
-      label: 'HUBUNGI KAMI',
-      headline: 'MARI BANGUN SESUATU YANG BERMAKNA.',
+      folio: '07 // CONTACT',
+      label: 'MARI BERKOLABORASI',
+      headlineLine1: 'APA YANG',
+      headlineLine2: 'KITA BUAT',
+      headlineLine3: 'SELANJUTNYA?',
       subtitle:
-        'Ceritakan ide, target audiens, atau kebutuhan website Anda. Kami siap membantu merumuskan solusi terbaiknya.',
-      whatsappCardTitle: 'Konsultasi Langsung via WhatsApp',
-      whatsappCardDesc:
-        'Jalur tercepat untuk berdiskusi mengenai konsep website, estimasi pengerjaan, dan penawaran harga yang sesuai.',
-      whatsappDirectBtn: 'Chat di WhatsApp Sekarang',
+        'Kirim ringkasan kebutuhan Anda—formulir ini memvalidasi input lalu langsung menyusun pesan WhatsApp ke Qanavalle.',
+      whatsappDirectLabel: 'JALUR LANGSUNG WHATSAPP',
+      whatsappDirectBtn: 'Chat via WhatsApp Sekarang',
       copyNumber: 'Salin Nomor',
-      copiedNumber: 'Nomor Tersalin',
-      formTitle: 'Ringkasan Kebutuhan Proyek',
+      copiedNumber: 'Tersalin',
+      formTitle: 'FORM BRIEF WHATSAPP',
       formHonestNote:
-        'Formulir ini memvalidasi detail kebutuhan Anda lalu membuka WhatsApp dengan pesan terstruktur secara otomatis.',
+        'Tanpa database pihak ketiga: setelah validasi, pesan terstruktur Anda langsung dibuka di WhatsApp.',
       nameLabel: 'Nama Anda *',
-      namePlaceholder: 'Contoh: Budi Santoso',
-      orgLabel: 'Bisnis / Organisasi (Opsional)',
-      orgPlaceholder: 'Contoh: Kedai Kopi Nusantara / HIMATIF',
+      namePlaceholder: 'Contoh: Azis / Rina',
+      orgLabel: 'Brand / Organisasi (Opsional)',
+      orgPlaceholder: 'UMKM, Komunitas, Startup, Personal...',
       typeLabel: 'Jenis Website (Opsional)',
-      typePlaceholder: 'Pilih jenis kebutuhan...',
-      budgetLabel: 'Kisaran Anggaran (Opsional)',
-      budgetPlaceholder: 'Pilih kisaran anggaran...',
-      messageLabel: 'Ceritakan Kebutuhan Anda (Opsional)',
-      messagePlaceholder:
-        'Jelaskan tujuan website, referensi gaya, atau fitur yang diinginkan...',
+      typePlaceholder: 'Pilih kategori...',
+      budgetLabel: 'Estimasi Anggaran (Opsional)',
+      budgetPlaceholder: 'Pilih kisaran...',
+      messageLabel: 'Catatan Proyek (Opsional)',
+      messagePlaceholder: 'Ceritakan ide, gaya visual, atau target peluncuran...',
       submitCta: 'Kirim Brief ke WhatsApp',
       validationNameRequired: 'Mohon isi nama Anda terlebih dahulu.',
-      validationNameMin: 'Nama minimal terdiri dari 2 karakter.',
+      validationNameMin: 'Nama minimal 2 karakter.',
       projectTypeOptions: [
+        'Website Development',
         'Landing Page',
-        'Website Bisnis / UMKM',
-        'Website Portofolio',
-        'Website Komunitas & Organisasi',
-        'Desain UI/UX',
-        'Website Interaktif / 3D',
-        'Redesign Website',
-        'Lainnya / Konsultasi Umum',
+        'Business Website',
+        'Portfolio Website',
+        'Community Website',
+        'UI/UX Design',
+        'Interactive Web Experience',
+        'Website Redesign',
       ],
       budgetOptions: [
         'Mulai dari Rp300.000 (Landing Page Dasar)',
         'Rp500.000 – Rp1.500.000',
         'Rp1.500.000 – Rp3.500.000',
-        'Rp3.500.000+ (Custom / Interaktif Kompleks)',
-        'Belum tahu — butuh saran',
+        'Rp3.500.000+ (Custom / Interaktif)',
+        'Belum pasti — butuh diskusi',
       ],
     },
     footer: {
+      edition: 'EXHIBITION EDITION // QANAVALLE',
       description:
-        'Studio kreatif digital independen untuk desain, pengembangan website modern, dan pengalaman digital interaktif.',
-      navTitle: 'Navigasi',
-      servicesTitle: 'Layanan Utama',
-      contactTitle: 'Kontak Langsung',
-      whatsappLabel: 'WhatsApp Resmi',
-      availabilityNote: 'Melayani UMKM, komunitas, profesional, startup, dan korporat.',
+        'Studio kreatif digital independen. Merancang website berkarakter dan pengalaman web interaktif.',
+      navTitle: 'NAVIGASI',
+      servicesTitle: 'LAYANAN',
+      contactTitle: 'KONTAK',
       rights: 'Seluruh hak cipta dilindungi.',
     },
   },
   en: {
     meta: {
-      title: 'Qanavalle — Digital Creative Studio & Web Development',
+      title: 'QANAVALLE — Experimental Digital Studio & Web Experiences',
       description:
-        'Qanavalle is an independent digital creative studio crafting modern websites, high-converting landing pages, and interactive 3D web experiences starting at IDR 300,000.',
+        'Independent digital creative studio designing and engineering bold websites, editorial typography, and interactive digital experiences starting at IDR 300,000.',
     },
     a11y: {
       skipToContent: 'Skip to main content',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
       switchLanguage: 'Switch language to Bahasa Indonesia',
-      heroCanvasLabel: 'Qanavalle interactive 3D sculpture responding to pointer movement',
+      heroCanvasLabel: 'Qanavalle interactive 3D poster stage responding to pointer movement',
       closeModal: 'Close project preview',
     },
     nav: {
       home: 'Home',
-      services: 'Services',
       works: 'Works',
+      services: 'Services',
+      studio: 'Studio',
       process: 'Process',
       pricing: 'Pricing',
-      about: 'About',
       contact: 'Contact',
-      cta: 'WhatsApp Us',
+      cta: 'Start Project',
     },
     hero: {
-      eyebrow: 'INDEPENDENT DIGITAL CREATIVE STUDIO',
-      tagline: 'Digital Experiences, Crafted Beyond Ordinary.',
-      headlineLine1: 'WE BUILD',
-      headlineLine2: 'DIGITAL EXPERIENCES',
-      headlineAccent: 'THAT MOVE BRANDS FORWARD.',
-      supportingCopy:
-        'From strategic design to immersive digital experiences, Qanavalle transforms ideas into meaningful websites.',
+      editionTag: 'EXHIBITION 01 // DIGITAL CREATIVE STUDIO',
+      locationLabel: 'IDN — INDEPENDENT',
+      headlineWord1: 'IDEAS.',
+      headlineWord2: 'MADE',
+      headlineWord3: 'VISIBLE.',
+      supportingCopy: 'We design and build digital experiences with a point of view.',
       primaryCta: 'Start a Project',
-      secondaryCta: 'Explore Our Works',
-      scrollIndicator: 'Scroll to explore',
-      interactiveHint: 'Move pointer to interact with the 3D sculpture',
-    },
-    capabilities: {
-      label: 'CORE CAPABILITIES',
-      items: [
-        'Web Design',
-        'Web Development',
-        'Interactive Experiences',
-        'Responsive Interfaces',
-        'Digital Solutions',
+      secondaryCta: 'Explore Works',
+      scrollTag: 'SCROLL EXHIBITION ↓',
+      marqueeItems: [
+        'EXPERIMENTAL POSTER WEB',
+        'EDITORIAL TYPOGRAPHY',
+        'INTERACTIVE 3D EXPERIENCES',
+        'QANAVALLE DIGITAL STUDIO',
+        'CUSTOM WEB ENGINEERING',
       ],
-    },
-    about: {
-      index: '01',
-      label: 'ABOUT QANAVALLE',
-      title: 'Engineered with precision, designed to resonate.',
-      narrative:
-        'Qanavalle is a digital creative studio focused on building websites that combine purposeful design, thoughtful engineering, and memorable interactions.',
-      secondaryNarrative:
-        'We avoid cookie-cutter agency templates. Every build begins with understanding your brand voice, audience behavior, and conversion goals so your site performs as a credible digital flagship.',
-      audienceHeading: 'WHO WE BUILD FOR',
-      audiences: [
-        {
-          title: 'SMEs & Local Businesses',
-          detail: 'Establish instant trust and convert visitors directly into WhatsApp inquiries.',
-        },
-        {
-          title: 'Startups & Corporates',
-          detail: 'Fast, structured, modern web interfaces built to international visual standards.',
-        },
-        {
-          title: 'Communities & Student Orgs',
-          detail: 'Accessible information hubs, event showcases, and clean digital identities.',
-        },
-        {
-          title: 'Personal Brands & Freelancers',
-          detail: 'Distinctive portfolios and digital profiles that present your best work clearly.',
-        },
-      ],
-    },
-    services: {
-      index: '02',
-      label: 'SERVICES',
-      title: 'Tailored web solutions across every stage of growth.',
-      subtitle:
-        'Select the capability that fits your business, organization, or personal brand. Every build is responsive, fast, and thoughtfully crafted.',
-      idealForLabel: 'Ideal for',
-      deliverablesLabel: 'Key deliverables',
-      consultCta: 'Inquire About This Service',
     },
     works: {
-      index: '03',
-      label: 'SELECTED WORKS',
-      title: 'Verified builds from our development archive.',
+      folio: '02 // SELECTED WORKS',
+      label: 'VERIFIED EXHIBITION ARCHIVE',
+      title: 'SELECTED WORKS.',
       subtitle:
-        'Every showcased project below was audited directly from our local development repository with authentic screenshots and verified stacks.',
-      filterAll: 'All',
-      filterInteractive: 'Interactive Experience',
-      filterBusiness: 'Business Website',
-      filterLanding: 'Landing Page',
-      filterPortfolio: 'Portfolio Website',
-      viewProject: 'Inspect Project',
-      liveAvailable: 'Live Preview Available',
-      localVerified: 'Verified Local Build',
+        'Real projects audited directly from our local development environment—curated as independent digital posters.',
+      filterAll: 'ALL (6)',
+      filterInteractive: 'INTERACTIVE',
+      filterBusiness: 'BUSINESS',
+      filterLanding: 'LANDING',
+      filterPortfolio: 'PORTFOLIO',
+      featuredTag: 'FEATURED POSTER',
+      viewProject: 'Inspect Poster',
+      archiveTitle: 'EXHIBITION INDEX',
+      liveAvailable: 'LIVE PREVIEW',
+      localVerified: 'VERIFIED BUILD',
       modalTechLabel: 'Technologies',
-      modalFeaturesLabel: 'Key Features',
-      modalStatusLabel: 'Development Status',
+      modalFeaturesLabel: 'Verified Features',
+      modalStatusLabel: 'Project Status',
       modalVisitLive: 'Open Live Preview',
       modalNoLiveNote:
-        'This project is a verified local build without a public deployment URL.',
-      modalConsultSimilar: 'Build Something Similar',
+        'Verified local build without an external public deployment URL.',
+      modalConsultSimilar: 'Build Similar via WhatsApp',
+    },
+    services: {
+      folio: '03 // SERVICES',
+      label: 'STUDIO CAPABILITIES',
+      title: 'WHAT WE CRAFT.',
+      subtitle:
+        'Select or hover any typographic row to inspect ideal clients, deliverables, and direct inquiry actions.',
+      idealForLabel: 'Ideal for',
+      deliverablesLabel: 'Deliverables',
+      consultCta: 'Inquire About This',
+    },
+    studio: {
+      folio: '04 // STUDIO',
+      label: 'STUDIO MANIFESTO',
+      stampTop: 'LOST IN THE NOISE?',
+      stampBottom: 'CRAFTED WITH INTENT',
+      headline: 'NOT ANOTHER TEMPLATE STUDIO.',
+      manifesto: 'Independent thinking. Intentional design. Digital execution.',
+      pillars: [
+        {
+          code: 'A',
+          title: 'Independent Thinking',
+          copy: 'Every page composition is art-directed around your brand voice rather than recycled agency templates.',
+        },
+        {
+          code: 'B',
+          title: 'Intentional Design',
+          copy: 'Oversized typography, bold color contrast, and layered motion work together to hold attention.',
+        },
+        {
+          code: 'C',
+          title: 'Digital Execution',
+          copy: 'Clean, responsive code built for real-world speed, accessibility, and direct WhatsApp conversion.',
+        },
+      ],
     },
     process: {
-      index: '04',
-      label: 'OUR PROCESS',
-      title: 'A disciplined workflow from discovery to launch.',
-      subtitle:
-        'Six transparent stages ensuring strategic clarity, refined visual craft, and reliable engineering.',
-      deliverablePrefix: 'Outcome',
+      folio: '05 // CREATIVE PROCESS',
+      label: 'WORKFLOW SEQUENCE',
+      title: 'FIVE STAGES TO LAUNCH.',
+      deliverablePrefix: 'OUTPUT',
     },
     pricing: {
-      index: '05',
-      label: 'PRICING & SCOPE',
-      title: 'Honest entry pricing with custom scope flexibility.',
-      badge: 'ENTRY TIER',
-      entryPrefix: 'Professional websites starting at',
-      entryAmount: 'IDR 300,000',
-      entryCaption:
-        'IDR 300,000 is our entry tier for a focused starter landing page. Larger business websites, custom features, or interactive 3D builds are quoted transparently based on your exact scope.',
-      clarityNote:
-        'Rather than forcing rigid packages, your final quotation depends on six concrete parameters:',
-      factorsTitle: 'WHAT DETERMINES FINAL PRICING',
-      cta: 'Discuss Your Project',
-      ctaSubtext: 'Free initial consultation via WhatsApp with zero obligation.',
+      folio: '06 // PRICING',
+      label: 'PROJECT INVESTMENT',
+      badge: 'STARTING TIER',
+      prefix: 'Starting at',
+      amount: 'IDR 300,000',
+      note: 'IDR 300,000 is our entry rate for a focused landing page. Final quotation is tailored transparently based on project scope, number of pages, design/interaction complexity, and required functionality.',
+      scopeTitle: 'DETERMINED BY SCOPE · PAGES · COMPLEXITY · FUNCTIONALITY',
+      cta: "LET'S DISCUSS YOUR PROJECT",
     },
     contact: {
-      index: '06',
-      label: 'CONTACT',
-      headline: "LET'S BUILD SOMETHING MEANINGFUL.",
+      folio: '07 // CONTACT',
+      label: 'START A CONVERSATION',
+      headlineLine1: 'WHAT ARE',
+      headlineLine2: 'WE MAKING',
+      headlineLine3: 'NEXT?',
       subtitle:
-        'Share your goals, timeline, or website idea. We will help translate it into a clear, actionable plan.',
-      whatsappCardTitle: 'Direct WhatsApp Consultation',
-      whatsappCardDesc:
-        'The fastest channel to discuss your concept, timeline, and custom quotation directly.',
-      whatsappDirectBtn: 'Chat on WhatsApp',
+        'Share your project outline—this brief builder validates locally and opens a prefilled WhatsApp conversation with Qanavalle.',
+      whatsappDirectLabel: 'DIRECT WHATSAPP LINE',
+      whatsappDirectBtn: 'Chat on WhatsApp Now',
       copyNumber: 'Copy Number',
-      copiedNumber: 'Number Copied',
-      formTitle: 'Project Brief Builder',
+      copiedNumber: 'Copied',
+      formTitle: 'WHATSAPP BRIEF BUILDER',
       formHonestNote:
-        'This form validates your inputs locally and opens WhatsApp with a pre-filled structured inquiry message.',
+        'No third-party database: once validated, your structured inquiry opens directly in WhatsApp.',
       nameLabel: 'Your Name *',
-      namePlaceholder: 'e.g. Alex Pratama',
-      orgLabel: 'Business / Organization (Optional)',
-      orgPlaceholder: 'e.g. Studio Kopi / Student Council',
+      namePlaceholder: 'e.g. Alex / Nadia',
+      orgLabel: 'Brand / Organization (Optional)',
+      orgPlaceholder: 'SME, Community, Startup, Personal...',
       typeLabel: 'Project Type (Optional)',
-      typePlaceholder: 'Select project type...',
-      budgetLabel: 'Budget Range (Optional)',
-      budgetPlaceholder: 'Select budget range...',
-      messageLabel: 'Project Details (Optional)',
-      messagePlaceholder:
-        'Describe your goals, visual references, or features you have in mind...',
+      typePlaceholder: 'Select category...',
+      budgetLabel: 'Estimated Budget (Optional)',
+      budgetPlaceholder: 'Select range...',
+      messageLabel: 'Project Notes (Optional)',
+      messagePlaceholder: 'Tell us about your idea, aesthetic, or timeline...',
       submitCta: 'Send Brief via WhatsApp',
-      validationNameRequired: 'Please enter your name before continuing.',
+      validationNameRequired: 'Please enter your name first.',
       validationNameMin: 'Name must be at least 2 characters.',
       projectTypeOptions: [
+        'Website Development',
         'Landing Page',
-        'Business / SME Website',
+        'Business Website',
         'Portfolio Website',
-        'Community & Organization Website',
+        'Community Website',
         'UI/UX Design',
-        'Interactive / 3D Website',
+        'Interactive Web Experience',
         'Website Redesign',
-        'Other / General Consultation',
       ],
       budgetOptions: [
-        'Starting from IDR 300,000 (Starter Landing Page)',
+        'Starting at IDR 300,000 (Starter Landing Page)',
         'IDR 500,000 – IDR 1,500,000',
         'IDR 1,500,000 – IDR 3,500,000',
-        'IDR 3,500,000+ (Custom / Interactive Build)',
-        'Not sure yet — need guidance',
+        'IDR 3,500,000+ (Custom / Interactive)',
+        'Not sure yet — let us advise',
       ],
     },
     footer: {
+      edition: 'EXHIBITION EDITION // QANAVALLE',
       description:
-        'An independent digital creative studio specializing in website design, modern web engineering, and interactive digital experiences.',
-      navTitle: 'Navigation',
-      servicesTitle: 'Core Services',
-      contactTitle: 'Direct Contact',
-      whatsappLabel: 'Official WhatsApp',
-      availabilityNote: 'Partnering with SMEs, communities, professionals, startups, and corporates.',
+        'Independent digital creative studio crafting expressive websites and interactive digital experiences.',
+      navTitle: 'NAVIGATION',
+      servicesTitle: 'SERVICES',
+      contactTitle: 'CONTACT',
       rights: 'All rights reserved.',
     },
   },

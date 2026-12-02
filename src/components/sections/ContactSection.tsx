@@ -6,9 +6,7 @@ import {
   buildWhatsAppUrl,
   formatInquiryWhatsAppMessage,
 } from '@/utils/whatsapp';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
-import { MagneticButton } from '@/components/ui/MagneticButton';
+import { PosterButton } from '@/components/ui/PosterButton';
 
 export function ContactSection() {
   const { lang, t } = useLanguage();
@@ -27,7 +25,7 @@ export function ContactSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Clipboard API may be unavailable in non-HTTPS contexts
+      // Ignore clipboard restriction
     }
   };
 
@@ -54,109 +52,110 @@ export function ContactSection() {
       },
       lang
     );
-
-    const targetUrl = buildWhatsAppUrl(formatted, lang);
-    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsAppUrl(formatted, lang), '_blank', 'noopener,noreferrer');
   };
 
-  const inputClassName =
-    'mt-2 w-full rounded-xl border border-[rgba(148,163,184,0.2)] bg-[#05070B] px-4 py-3 text-sm text-[#F8FAFC] placeholder-[#94A3B8]/55 transition-colors focus:border-[#3B82F6] focus:outline-none';
+  const fieldClasses =
+    'mt-2 w-full border-2 border-[#F4F0E8]/25 bg-[#111111] px-3.5 py-3 text-sm font-medium text-[#F4F0E8] placeholder-[#858585] transition-colors focus:border-[#F5E900] focus:outline-none';
 
   return (
     <section
       id="contact"
-      className="relative border-t border-[rgba(148,163,184,0.14)] bg-[#090E17] py-24 sm:py-32"
+      className="relative overflow-hidden bg-[#9E1022] py-20 text-[#F4F0E8] sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          index={t.contact.index}
-          label={t.contact.label}
-          title={t.contact.headline}
-          subtitle={t.contact.subtitle}
-        />
+      <div
+        aria-hidden="true"
+        className="poster-grain pointer-events-none absolute inset-0 mix-blend-overlay"
+      />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-12">
-          {/* Direct WhatsApp Card */}
-          <div className="lg:col-span-5">
-            <SpotlightCard
-              className="h-full bg-[#101827]/90"
-              innerClassName="p-7 sm:p-9 flex flex-col justify-between"
-            >
-              <div>
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#3B82F6]/45 bg-[#2563FF]/15 text-[#67E8F9]">
-                  <MessageCircle className="h-6 w-6" aria-hidden="true" />
-                </div>
-
-                <h3 className="mt-6 font-display text-2xl font-semibold text-[#F8FAFC]">
-                  {t.contact.whatsappCardTitle}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
-                  {t.contact.whatsappCardDesc}
-                </p>
-
-                <div className="mt-7 rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#05070B]/80 p-4">
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#94A3B8] uppercase">
-                    WhatsApp
-                  </span>
-                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-lg font-medium text-[#F8FAFC]">
-                      {QANAVALLE_WHATSAPP_DISPLAY}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyNumber}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(148,163,184,0.2)] bg-[#101827] px-3 py-1.5 text-xs font-medium text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#67E8F9]" aria-hidden="true" />
-                          <span className="text-[#67E8F9]">{t.contact.copiedNumber}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{t.contact.copyNumber}</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Colossal Poster Closing Headline & Direct WhatsApp */}
+          <div className="flex flex-col justify-between lg:col-span-6">
+            <div>
+              <div className="font-mono text-xs font-bold tracking-[0.2em] text-[#F5E900] uppercase">
+                {t.contact.folio} — {t.contact.label}
               </div>
 
-              <div className="mt-8">
-                <MagneticButton
+              <h2 className="mt-5 font-poster text-6xl leading-[0.86] tracking-[-0.02em] text-[#F4F0E8] uppercase sm:text-8xl lg:text-[6.75rem]">
+                <span className="block">{t.contact.headlineLine1}</span>
+                <span className="block text-[#F5E900]">{t.contact.headlineLine2}</span>
+                <span className="block">{t.contact.headlineLine3}</span>
+              </h2>
+
+              <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-[#F4F0E8]/90">
+                {t.contact.subtitle}
+              </p>
+            </div>
+
+            {/* Direct WhatsApp Box */}
+            <div className="mt-10 border-2 border-[#111111] bg-[#111111] p-6 shadow-[6px_6px_0_#F5E900]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#F5E900] uppercase">
+                  {t.contact.whatsappDirectLabel}
+                </span>
+                <div aria-hidden="true" className="h-4 w-20 poster-barcode text-[#F4F0E8]/70" />
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                <span className="font-poster text-3xl tracking-wide text-[#F4F0E8] sm:text-4xl">
+                  {QANAVALLE_WHATSAPP_DISPLAY}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyNumber}
+                  className="inline-flex items-center gap-1.5 border border-[#F4F0E8]/30 px-3 py-1.5 font-mono text-xs font-bold text-[#F4F0E8] uppercase transition-colors hover:border-[#F5E900] hover:text-[#F5E900]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#F5E900]" aria-hidden="true" />
+                      <span className="text-[#F5E900]">{t.contact.copiedNumber}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t.contact.copyNumber}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-5">
+                <PosterButton
                   href={buildWhatsAppUrl(undefined, lang)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="primary"
-                  className="w-full justify-center"
+                  variant="yellow"
+                  className="w-full"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.whatsappDirectBtn}</span>
-                </MagneticButton>
+                </PosterButton>
               </div>
-            </SpotlightCard>
+            </div>
           </div>
 
-          {/* Functional WhatsApp Brief Form */}
-          <div className="lg:col-span-7">
+          {/* Functional WhatsApp Brief Builder */}
+          <div className="lg:col-span-6">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#05070B]/85 p-6 sm:p-9"
+              className="border-2 border-[#111111] bg-[#111111] p-6 shadow-[8px_8px_0_#111111] sm:p-9"
             >
-              <h3 className="font-display text-2xl font-semibold text-[#F8FAFC]">
-                {t.contact.formTitle}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
-                {t.contact.formHonestNote}
-              </p>
+              <div className="border-b border-[#F4F0E8]/15 pb-4">
+                <h3 className="font-poster text-3xl tracking-wide text-[#F5E900] uppercase">
+                  {t.contact.formTitle}
+                </h3>
+                <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-[#858585]">
+                  {t.contact.formHonestNote}
+                </p>
+              </div>
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="inquiry-name"
-                    className="block text-xs font-semibold tracking-wide text-[#F8FAFC]"
+                    className="block font-mono text-[11px] font-bold tracking-wider text-[#F4F0E8] uppercase"
                   >
                     {t.contact.nameLabel}
                   </label>
@@ -172,13 +171,13 @@ export function ContactSection() {
                     placeholder={t.contact.namePlaceholder}
                     aria-invalid={error ? 'true' : 'false'}
                     aria-describedby={error ? 'inquiry-name-error' : undefined}
-                    className={inputClassName}
+                    className={fieldClasses}
                   />
                   {error && (
                     <p
                       id="inquiry-name-error"
                       role="alert"
-                      className="mt-2 text-xs font-medium text-[#67E8F9]"
+                      className="mt-2 font-mono text-xs font-bold text-[#F5E900]"
                     >
                       {error}
                     </p>
@@ -188,7 +187,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="inquiry-org"
-                    className="block text-xs font-semibold tracking-wide text-[#F8FAFC]"
+                    className="block font-mono text-[11px] font-bold tracking-wider text-[#F4F0E8] uppercase"
                   >
                     {t.contact.orgLabel}
                   </label>
@@ -198,14 +197,14 @@ export function ContactSection() {
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
                     placeholder={t.contact.orgPlaceholder}
-                    className={inputClassName}
+                    className={fieldClasses}
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="inquiry-type"
-                    className="block text-xs font-semibold tracking-wide text-[#F8FAFC]"
+                    className="block font-mono text-[11px] font-bold tracking-wider text-[#F4F0E8] uppercase"
                   >
                     {t.contact.typeLabel}
                   </label>
@@ -213,7 +212,7 @@ export function ContactSection() {
                     id="inquiry-type"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className={inputClassName}
+                    className={fieldClasses}
                   >
                     <option value="">{t.contact.typePlaceholder}</option>
                     {t.contact.projectTypeOptions.map((opt) => (
@@ -227,7 +226,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="inquiry-budget"
-                    className="block text-xs font-semibold tracking-wide text-[#F8FAFC]"
+                    className="block font-mono text-[11px] font-bold tracking-wider text-[#F4F0E8] uppercase"
                   >
                     {t.contact.budgetLabel}
                   </label>
@@ -235,7 +234,7 @@ export function ContactSection() {
                     id="inquiry-budget"
                     value={budgetRange}
                     onChange={(e) => setBudgetRange(e.target.value)}
-                    className={inputClassName}
+                    className={fieldClasses}
                   >
                     <option value="">{t.contact.budgetPlaceholder}</option>
                     {t.contact.budgetOptions.map((opt) => (
@@ -247,10 +246,10 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-4">
                 <label
                   htmlFor="inquiry-message"
-                  className="block text-xs font-semibold tracking-wide text-[#F8FAFC]"
+                  className="block font-mono text-[11px] font-bold tracking-wider text-[#F4F0E8] uppercase"
                 >
                   {t.contact.messageLabel}
                 </label>
@@ -260,15 +259,15 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.contact.messagePlaceholder}
-                  className={inputClassName}
+                  className={fieldClasses}
                 />
               </div>
 
               <div className="mt-7">
-                <MagneticButton type="submit" variant="primary" className="w-full sm:w-auto">
+                <PosterButton type="submit" variant="yellow" className="w-full sm:w-auto">
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.submitCta}</span>
-                </MagneticButton>
+                </PosterButton>
               </div>
             </form>
           </div>

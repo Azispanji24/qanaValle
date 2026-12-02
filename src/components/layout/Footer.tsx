@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SERVICES_DATA } from '@/data/services';
 import { useLanguage } from '@/i18n/context';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -14,43 +14,38 @@ export function Footer() {
 
   const navLinks = [
     { href: '#home', label: t.nav.home },
-    { href: '#services', label: t.nav.services },
     { href: '#works', label: t.nav.works },
+    { href: '#services', label: t.nav.services },
+    { href: '#studio', label: t.nav.studio },
     { href: '#process', label: t.nav.process },
     { href: '#pricing', label: t.nav.pricing },
-    { href: '#about', label: t.nav.about },
     { href: '#contact', label: t.nav.contact },
   ];
 
   return (
-    <footer className="border-t border-[rgba(148,163,184,0.16)] bg-[#05070B]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="border-t-2 border-[#F5E900] bg-[#111111] text-[#F4F0E8]">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand */}
           <div className="lg:col-span-4">
             <a href="#home" aria-label="Qanavalle Top">
               <BrandMark />
             </a>
-            <p className="mt-3 font-mono text-xs text-[#67E8F9]/90">
-              “Digital Experiences, Crafted Beyond Ordinary.”
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#858585]">
               {t.footer.description}
             </p>
+            <div className="mt-5 font-mono text-[10px] font-bold tracking-[0.18em] text-[#F5E900] uppercase">
+              {t.footer.edition}
+            </div>
           </div>
 
-          {/* Navigation */}
-          <div className="lg:col-span-2">
-            <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-[#F8FAFC] uppercase">
+          <div className="lg:col-span-3">
+            <h2 className="font-mono text-xs font-bold tracking-[0.18em] text-[#F5E900] uppercase">
               {t.footer.navTitle}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+            <ul className="mt-4 space-y-2 text-sm text-[#F4F0E8]/80">
               {navLinks.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-[#F8FAFC]"
-                  >
+                  <a href={item.href} className="transition-colors hover:text-[#F5E900]">
                     {item.label}
                   </a>
                 </li>
@@ -58,18 +53,14 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-[#F8FAFC] uppercase">
+            <h2 className="font-mono text-xs font-bold tracking-[0.18em] text-[#F5E900] uppercase">
               {t.footer.servicesTitle}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+            <ul className="mt-4 space-y-2 text-sm text-[#F4F0E8]/80">
               {SERVICES_DATA.slice(0, 5).map((service) => (
                 <li key={service.id}>
-                  <a
-                    href="#services"
-                    className="transition-colors hover:text-[#F8FAFC]"
-                  >
+                  <a href="#services" className="transition-colors hover:text-[#F5E900]">
                     {service.title[lang]}
                   </a>
                 </li>
@@ -77,36 +68,27 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* WhatsApp Contact */}
-          <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-[#F8FAFC] uppercase">
+          <div className="lg:col-span-2">
+            <h2 className="font-mono text-xs font-bold tracking-[0.18em] text-[#F5E900] uppercase">
               {t.footer.contactTitle}
             </h2>
-            <p className="mt-4 text-xs text-[#94A3B8]">
-              {t.footer.whatsappLabel}
-            </p>
             <a
               href={buildWhatsAppUrl(undefined, lang)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 font-mono text-sm font-medium text-[#F8FAFC] transition-colors hover:text-[#67E8F9]"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-sm font-bold text-[#F4F0E8] transition-colors hover:text-[#F5E900]"
             >
-              <MessageCircle className="h-4 w-4 text-[#3B82F6]" aria-hidden="true" />
               <span>{QANAVALLE_WHATSAPP_DISPLAY}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <p className="mt-4 text-xs leading-relaxed text-[#94A3B8]">
-              {t.footer.availabilityNote}
-            </p>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[rgba(148,163,184,0.14)] pt-8 text-xs text-[#94A3B8] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#F4F0E8]/15 pt-6 font-mono text-[11px] text-[#858585] sm:flex-row sm:items-center">
           <p>
-            © {CURRENT_YEAR} Qanavalle. {t.footer.rights}
+            © {CURRENT_YEAR} QANAVALLE. {t.footer.rights}
           </p>
-          <p className="font-mono text-[11px] text-[#94A3B8]/80">
-            Dark Luxury × Futuristic Digital
-          </p>
+          <p>EXPERIMENTAL POSTER WEB EXHIBITION</p>
         </div>
       </div>
     </footer>

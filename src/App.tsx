@@ -4,10 +4,9 @@ import { useLanguage } from '@/i18n/context';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { Navbar } from '@/components/layout/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { CapabilitiesStrip } from '@/components/sections/CapabilitiesStrip';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { ServicesSection } from '@/components/sections/ServicesSection';
 import { WorksSection } from '@/components/sections/WorksSection';
+import { ServicesSection } from '@/components/sections/ServicesSection';
+import { StudioSection } from '@/components/sections/StudioSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { PricingSection } from '@/components/sections/PricingSection';
 import { ContactSection } from '@/components/sections/ContactSection';
@@ -17,7 +16,7 @@ function AppShell() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#05070B] text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#111111] text-[#F4F0E8]">
       <a href="#main-content" className="skip-link">
         {t.a11y.skipToContent}
       </a>
@@ -25,10 +24,9 @@ function AppShell() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <CapabilitiesStrip />
-        <AboutSection />
-        <ServicesSection />
         <WorksSection />
+        <ServicesSection />
+        <StudioSection />
         <ProcessSection />
         <PricingSection />
         <ContactSection />

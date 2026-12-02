@@ -1,20 +1,20 @@
-# QANAVALLE — Digital Creative Studio
+# QANAVALLE — Experimental Poster Web Experience
 
-> **“Digital Experiences, Crafted Beyond Ordinary.”**
+> **“Ideas. Made Visible.” / “Kami merancang dan membangun pengalaman digital dengan karakter.”**
 
-Official agency website for **Qanavalle**, an independent digital creative studio specializing in website design, website development, and interactive digital experiences.
+Official website for **Qanavalle**, an independent digital creative studio reimagined as an interactive exhibition of experimental editorial posters, bold typography, and functional web engineering.
 
 ---
 
-## Technology Stack
+## Creative & Technical Stack
 
-- **Framework:** React 19 + TypeScript (`tsc -b`) + Vite 8
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with custom Dark Luxury × Electric Blue design tokens (`#05070B`, `#090E17`, `#101827`, `#2563FF`, `#3B82F6`, `#67E8F9`)
-- **3D Experience:** Three.js (`HeroOrbitalScene.tsx`, lazy-loaded WebGL sculpture with mouse parallax, mobile LOD, reduced-motion respect, and SVG/CSS fallback)
-- **Motion:** Framer Motion (`<MotionConfig reducedMotion="user">`) + scroll-linked typography reveals
-- **Icons:** `lucide-react`
-- **Bilingual i18n:** Centralized ID / EN dictionary (`src/i18n/dictionary.ts`) with `localStorage` persistence and `document.documentElement.lang` synchronization (default: Bahasa Indonesia)
-- **Conversion:** Direct WhatsApp integration (`6281386979137`) with validated structured inquiry builder
+- **Framework:** React 19 + TypeScript (`tsc -b`) + Vite 8 (`base: './'`)
+- **Styling & Identity:** Tailwind CSS v4 (`@tailwindcss/vite`) — Deep Red (`#9E1022`), Bright Red (`#D71935`), Signal Yellow (`#F5E900`), Off-White Paper (`#F4F0E8`), Pitch Black (`#111111`), Neutral Gray (`#858585`)
+- **Typography:** `Anton` (condensed display poster lettering), `Space Grotesk` (editorial subheads), `Plus Jakarta Sans` (body), `JetBrains Mono` (folio & registration metadata)
+- **3D Poster Stage:** Three.js (`HeroPosterCanvas.tsx`) — lazy-loaded architectural perspective floor projections & kinetic frame blades responding to pointer tilt (with CSS 3D fallback)
+- **Motion:** Framer Motion (`<MotionConfig reducedMotion="user">`) — spring magnetic buttons, clip-path mask reveals, scroll-linked echo shift, kinetic marquee strip
+- **Bilingual i18n:** Centralized ID / EN dictionary (`src/i18n/dictionary.ts`) with `localStorage` persistence (default: Bahasa Indonesia)
+- **WhatsApp Conversion:** Prefilled validated brief builder and direct CTAs targeting `6281386979137` (`+62 813-8697-9137`)
 
 ---
 
@@ -22,13 +22,21 @@ Official agency website for **Qanavalle**, an independent digital creative studi
 
 ```text
 d:\qanavalle\
-├── index.html                  # SEO metadata, Open Graph, JSON-LD, Google Fonts
-├── vite.config.ts              # Vite + React + Tailwind v4 + manual vendor chunks
+├── .github/workflows/deploy.yml      # GitHub Pages auto-deploy workflow
+├── index.html                        # SEO metadata, Google Fonts, JSON-LD
+├── vite.config.ts                    # Vite + React + Tailwind v4
 ├── public/
+│   ├── .nojekyll
 │   ├── favicon.svg
 │   ├── robots.txt
 │   ├── sitemap.xml
-│   └── projects/               # Genuine verified screenshots (.webp)
+│   └── assets/
+│       ├── brand/qanavalle-mark.svg
+│       ├── posters/
+│       │   ├── studio-subject-cutout.webp
+│       │   └── studio-subject-full.webp
+│       ├── portfolio/                # Verified project screenshots (.webp)
+│       └── textures/
 └── src/
     ├── App.tsx
     ├── index.css
@@ -41,49 +49,32 @@ d:\qanavalle\
     │   ├── dictionary.ts
     │   └── LanguageContext.tsx
     ├── data/
-    │   ├── services.ts         # 8 core services
-    │   ├── projects.ts         # 6 verified portfolio projects
-    │   ├── process.ts          # 6-phase workflow
-    │   └── pricing.ts          # Entry pricing & scope factors
+    │   ├── projects.ts               # 6 verified local projects
+    │   ├── services.ts               # 8 services
+    │   └── process.ts                # 5-stage workflow
     └── components/
-        ├── layout/             # Navbar, Footer
-        ├── three/              # HeroOrbitalScene (WebGL)
-        ├── ui/                 # BrandMark, SpotlightCard, MagneticButton, ScrollRevealText, SectionHeading, ScrollProgressBar
-        └── sections/           # Hero, CapabilitiesStrip, About, Services, Works, ProjectModal, Process, Pricing, Contact
+        ├── layout/                   # Navbar, Footer
+        ├── three/                    # HeroPosterCanvas
+        ├── ui/                       # BrandMark, MaskReveal, PosterButton, ScrollProgressBar
+        └── sections/                 # Hero, Works, ProjectModal, Services, Studio, Process, Pricing, Contact
 ```
 
 ---
 
-## Local Development
+## Local Development & Deployment
 
 ```bash
-# 1. Install dependencies
+# Install dependencies
 npm install
 
-# 2. Start development server
+# Run local development server
 npm run dev
 
-# 3. Typecheck & lint
+# Typecheck, lint, and production build
 npx tsc --noEmit
 npm run lint
-```
-
-## Production Build & Preview
-
-```bash
-# Build optimized production bundle to dist/
 npm run build
-
-# Preview production build locally
-npm run preview
 ```
 
-## Deployment
-
-The production output in `dist/` is static and ready to deploy on **Vercel**, **Netlify**, **Cloudflare Pages**, or **GitHub Pages**:
-
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Node version:** 20+
-
-For deeper project discovery, portfolio selection scoring, 21st.dev research notes, and QA verification results, see [`docs/DISCOVERY_AND_QA_REPORT.md`](./docs/DISCOVERY_AND_QA_REPORT.md).
+Live GitHub Pages URL: `https://azispanji24.github.io/qanaValle/`
+Detailed audit, asset analysis, and QA results: [`docs/DISCOVERY_AND_QA_REPORT.md`](./docs/DISCOVERY_AND_QA_REPORT.md).

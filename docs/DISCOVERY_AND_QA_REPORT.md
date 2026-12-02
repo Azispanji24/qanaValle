@@ -1,77 +1,52 @@
-# Qanavalle — Project Discovery, Portfolio Selection & QA Report
+# Qanavalle — Experimental Poster Redesign, Asset & QA Report
 
-## 1. Local Project Discovery Inventory (Phase 1)
+## 1. Existing Project Audit & Asset Inventory (Phases 1–4)
 
-Inspected workspace and accessible development folders without modifying any original project files:
-
-| # | Project Name | Directory | Framework / Stack | Pages / Scope | Local Execution / Status |
-|---|---|---|---|---|---|
-| 1 | **OurGallery** | `D:\Project\ourgallery` | React 19, TypeScript, Vite 8, Tailwind CSS v4, Framer Motion, Lenis | Multi-chapter visual storytelling engine (4 chapters + AI Recipe Studio modal) | Verified `tsc -b && vite build` passes; rendered & captured |
-| 2 | **AuraBank** | `C:\Users\Azis panji Gumilang\Documents\Aura Bank` | HTML5, CSS3, Tailwind CSS, JavaScript | 4 main sections + interactive 3D card & dashboard simulator | Rendered & captured; live URL verified in user portfolio |
-| 3 | **Aura Ventures** | `C:\Users\Azis panji Gumilang\Documents\Aura ventures` | HTML5, CSS3, Tailwind CSS, JavaScript | 6 sections + ID/EN bilingual toggle | Rendered & captured; live URL verified in user portfolio |
-| 4 | **Nexora Labs** | `C:\Users\Azis panji Gumilang\Documents\Nexora Labs` | HTML5, Tailwind CSS, JavaScript, Canvas wireframe | 6 sections + 3D wireframe centerpiece & solutions matrix | Rendered & captured; live URL verified in user portfolio |
-| 5 | **KlipFlow** | `C:\Users\Azis panji Gumilang\Documents\klipFlow` | React 18, Tailwind CSS, Radix UI, Framer Motion, FastAPI | 3 frontend routes (`Dashboard`, `Processing`, `Results`) + backend | Existing `frontend/build` rendered & captured cleanly |
-| 6 | **Azis Panjo Portfolio** | `C:\Users\Azis panji Gumilang\Documents\portofolio` | HTML5, Tailwind CSS, GSAP | Single-page editorial portfolio with cursor image follower | Rendered & captured cleanly |
-| 7 | **PasarIn** | `C:\Users\Azis panji Gumilang\Documents\Pasarln` | HTML5, CSS3, Tailwind CSS, JavaScript | 8 e-commerce sections | Minor hero graphic overlap at 1440px in live render |
-| 8 | **Smart Tiered AI** | `C:\Users\Azis panji Gumilang\Documents\magangReform` | React 18, TypeScript, Vite 5, Python backend | 9 dashboard views | Frontend builds, but displays loading state when Python backend is offline |
-| 9 | **YANDIAN.TECH** | `C:\Users\Azis panji Gumilang\Documents\portfolio-yandian` | HTML5, CSS3, JS | 5 static pages (`index`, `projects`, `experience`, `gallery`, `contact`) | Alternative portfolio variant |
-| 10 | **SART** | `C:\Users\Azis panji Gumilang\Documents\SART` | PHP MVC, MySQL | Marketplace for mural & art services | Requires Apache/PHP + MySQL runtime |
-| 11 | **Inventaris Lab** | `D:\inventaris-lab` | PHP, MySQL | Lab inventory CRUD & reporting | Requires Apache/PHP + MySQL runtime |
-| 12 | **GalleryKita** | `D:\Project\gallerykita` | React 18, Vite 6, TypeScript, Tailwind CSS | Earlier version of memory book | Superseded by `OurGallery` |
-| 13 | **Safari Hewan** | `D:\Azis panji Gumilang\Documents\interaktifAnak` | React 19, TypeScript, Vite 8 | 6-scene PAUD educational app | Credited in README to Liana Nurfatimah (university UTS project); excluded from Qanavalle agency showcase |
-| 14 | **Burcok Reform** | `D:\Azis panji Gumilang\Documents\burcokreform` | HTML/CSS prototype | UI prototype (`ai-pipeline/ui`) | Early prototype |
-| 15 | **LTX Clone (`cloth`)** | `C:\Users\Azis panji Gumilang\Documents\cloth` | HTML/CSS | Cloned reference page (`LTX — The world model`) | Excluded (not original client/studio work) |
-| 16 | **yynoon** | `C:\Users\Azis panji Gumilang\Documents\yynoon` | Next.js + Framer Motion | Default `create-next-app` starter | Excluded (incomplete boilerplate) |
+- Audited existing Vite + React 19 + TypeScript codebase at `d:\qanavalle` (bilingual `ID/EN`, WhatsApp brief builder `6281386979137`, GitHub Pages workflow).
+- Consolidated verified assets under `public/assets/`:
+  - `public/assets/brand/qanavalle-mark.svg`
+  - `public/assets/portfolio/`: `ourgallery.webp`, `aura-bank.webp`, `aura-ventures.webp`, `nexora-labs.webp`, `klipflow.webp`, `portofolio-azis.webp` (all genuine 1440×900 captures from verified local projects).
+  - `public/assets/posters/`: `studio-subject-full.webp` (40 KB) & `studio-subject-cutout.webp` (55 KB) — original trademark-free wide-angle reaching-hand editorial photograph generated for Qanavalle with alpha-extracted cutout layering behind/over the Hero poster typography.
+- **Selected 6 Verified Local Projects** (no fabricated projects, stats, clients, or fake URLs):
+  - `OurGallery` (`D:\Project\ourgallery`) — Interactive Experience (Verified local build)
+  - `AuraBank` (`C:\Users\Azis panji Gumilang\Documents\Aura Bank`) — Business Website (`https://azispanji24.github.io/Aura-Bank/`)
+  - `Aura Ventures` (`C:\Users\Azis panji Gumilang\Documents\Aura ventures`) — Landing Page (`https://azispanji24.github.io/Aura-ven-company/`)
+  - `Nexora Labs` (`C:\Users\Azis panji Gumilang\Documents\Nexora Labs`) — Interactive Experience (`https://azispanji24.github.io/Nexora-Company/`)
+  - `KlipFlow AI Studio` (`C:\Users\Azis panji Gumilang\Documents\klipFlow`) — Business Website (Verified local build)
+  - `Azis Panjo Portfolio` (`C:\Users\Azis panji Gumilang\Documents\portofolio`) — Portfolio Website (Verified local build)
 
 ---
 
-## 2. Portfolio Selection Scoring Matrix (Phase 2)
+## 2. Reference Poster Principles & Section Architecture (Phase 5 & 7)
 
-Weighting: **Visual Design (25%) + User Experience (20%) + Technical Implementation (20%) + Functionality (15%) + Responsiveness (10%) + Originality (10%)**.
-
-| Project | Visual (25%) | UX (20%) | Tech (20%) | Func (15%) | Resp (10%) | Orig (10%) | Weighted Score | Decision | Category |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| **OurGallery** | 92 | 90 | 94 | 88 | 88 | 95 | **91.3** | Selected | Interactive Experience |
-| **AuraBank** | 90 | 86 | 82 | 84 | 86 | 86 | **86.0** | Selected | Business Website |
-| **Aura Ventures** | 88 | 86 | 82 | 82 | 86 | 84 | **84.9** | Selected | Landing Page |
-| **KlipFlow AI Studio** | 85 | 84 | 86 | 82 | 84 | 82 | **84.2** | Selected | Business Website |
-| **Nexora Labs** | 88 | 84 | 83 | 80 | 85 | 82 | **84.1** | Selected | Interactive Experience |
-| **Azis Panjo Portfolio** | 86 | 84 | 82 | 78 | 84 | 86 | **83.4** | Selected | Portfolio Website |
-| PasarIn | 78 | 82 | 80 | 82 | 84 | 78 | 80.4 | Excluded | — |
-| Smart Tiered AI | 74 | 72 | 86 | 70 | 80 | 82 | 76.8 | Excluded (requires live backend) | — |
-
-All 6 selected projects feature **genuine screenshots** captured directly from live rendered local builds/HTML pages via headless Chrome (`1440×900`), compressed to WebP (`31 KB – 86 KB`) in `public/projects/`.
+Extracted visual principles from the three reference posters (without copying third-party logos, slogans, or trademarks):
+1. **01 — Hero Signature Poster (`#9E1022` + `#F5E900` + `#111111`):** Giant Signal Yellow `QANAVALLE` `Anton` monolith overlapped by the reaching-hand cutout subject with mouse parallax + lazy-loaded Three.js 3D perspective floor stripes (`HeroPosterCanvas.tsx`) + `#F4F0E8` editorial headline (`IDEAS. MADE VISIBLE.` / `IDEAS. DIBUAT NYATA.`) + kinetic marquee tape strip.
+2. **02 — Selected Works (`#F4F0E8` Paper Exhibition):** Asymmetric full-width lead poster spread (`OurGallery`), offset contrasting pair (`AuraBank` & `Aura Ventures`), and interactive hover exhibition index (`WorksSection.tsx`) with `MaskReveal` and `ProjectModal`.
+3. **03 — Services (`#111111` Pitch Black Typographic Index):** 8 stacked condensed `Anton` typographic bands (`ServicesSection.tsx`) expanding inline specifications & direct WhatsApp CTAs—zero repetitive card grids.
+4. **04 — Studio Manifesto (`#F4F0E8` Frame × `#9E1022` Core):** Upright & scroll-shifted mirrored floor reflection typography (`NOT TEMPLATE`) framing `"NOT ANOTHER TEMPLATE STUDIO."` / `"Bukan sekadar website. Setiap detail punya alasan."`.
+5. **05 — Creative Process (`#F5E900` Signal Yellow Sequence):** 5-stage visual workflow (`01 DISCOVER`, `02 DEFINE`, `03 DESIGN`, `04 BUILD`, `05 LAUNCH`).
+6. **06 — Pricing (`#111111` × `#F4F0E8` Split Poster):** Entry tier (`Rp300.000` / `IDR 300,000`) + transparent scope statement + barcode detail + `"MARI DISKUSIKAN PROYEK ANDA"` CTA.
+7. **07 — Contact & Footer (`#9E1022` × `#111111`):** `"APA YANG KITA BUAT SELANJUTNYA?"` / `"WHAT ARE WE MAKING NEXT?"`, barcode detail, `+62 813-8697-9137` direct WhatsApp & validated brief form.
 
 ---
 
-## 3. 21st.dev Design Research & Adaptation (Phase 3)
+## 3. 21st.dev Interactive Patterns Adapted (Phase 6)
 
-Explored `https://21st.dev/` open-source React + Tailwind + Motion patterns and adapted the following into Qanavalle's own components:
-
-1. **Spotlight Card** (`src/components/ui/SpotlightCard.tsx`): Adapted pointer-tracking radial gradient border and surface illumination to `#090E17` / `#101827` surfaces with `#2563FF` / `#67E8F9` accents.
-2. **Scroll-Driven Typography Reveal** (`src/components/ui/ScrollRevealText.tsx`): Adapted `framer-motion` `useScroll` + `useTransform` word-by-word reveal for the About studio narrative, respecting `prefers-reduced-motion`.
-3. **Interactive 3D Hero Architecture** (`src/components/three/HeroOrbitalScene.tsx`): Built with `three` WebGLRenderer (dark metallic torus-knot core, wireframe geodesic cage, electric-blue orbital rings, cyan satellite nodes, particle field, pointer parallax, mobile LOD, and SVG/CSS WebGL fallback).
-4. **Sticky Glassmorphic Navbar & Magnetic CTA Buttons** (`Navbar.tsx`, `MagneticButton.tsx`): Adapted transparent-to-blurred sticky navigation and sliding sheen CTAs.
+- **Mask Reveal (`src/components/ui/MaskReveal.tsx`)** — clip-path wipe reveal driven by `IntersectionObserver` + Framer Motion.
+- **Magnetic Button (`src/components/ui/PosterButton.tsx`)** — spring-physics pointer pull adapted with brutalist offset borders.
+- **Hover Exhibition List (`src/components/sections/WorksSection.tsx`)** — typographic row hover switching live sticky preview frame.
+- **Kinetic Text Marquee (`src/components/sections/HeroSection.tsx`)** — high-contrast ticker strip respecting `prefers-reduced-motion`.
 
 ---
 
-## 4. Quality Assurance Report (Phase 7)
+## 4. Quality Assurance Results (Phase 10 — Verified After Final Edit)
 
-Verified after the final code edit against the production build (`npm run build` -> `dist/`):
-
-- **TypeScript (`npx tsc --noEmit`):** Passed (`0` errors).
-- **Linter (`npm run lint` / `oxlint`):** Passed (`0` warnings, `0` errors across 31 files).
-- **Production Build (`npm run build`):** Passed in 344 ms with chunk splitting (`HeroOrbitalScene` lazy-loaded, `three-vendor`, `motion-vendor`, `icons-vendor`).
-- **Headless Chrome Automated E2E & Multi-Viewport Verification:**
-  - Zero console errors, zero uncaught exceptions, zero failed network requests.
-  - All 6 project WebP screenshots loaded cleanly (`naturalWidth > 0`).
-  - Language switcher (`id` default -> `en` -> `id`) verified (`document.documentElement.lang` and hero copy update accurately).
-  - Works category filter (`All` = 6 cards, `Interactive Experience` = 2 cards) verified.
-  - Project modal open & close verified.
-  - Contact form validation (`role="alert"`) verified on empty submission.
-  - All 5 WhatsApp CTAs verified to use `https://wa.me/6281386979137?text=...`.
-  - Horizontal overflow (`scrollWidth <= innerWidth`) verified `false` across all 6 target viewports: `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844` (including mobile drawer toggle), and `360×800`.
-
-### Known Limitations
-- Because no backend server is used, the contact brief builder submits inquiries by opening `wa.me/6281386979137` with a validated, prefilled WhatsApp message (explicitly disclosed in the UI).
-- Lighthouse CLI was not run in this environment; performance optimizations (lazy-loaded 3D chunk, WebP screenshots, `prefers-reduced-motion`, mobile Three.js LOD) were verified via build bundle inspection and headless Chrome CDP checks.
+- **`npx tsc --noEmit`:** Passed (`0` errors).
+- **`npm run lint` (`oxlint`):** Passed (`0` warnings, `0` errors across 27 files).
+- **`npm run build`:** Passed (`dist/` built in 502 ms; Three.js & `HeroPosterCanvas` split into separate lazy chunks).
+- **Headless Chrome CDP Audit (`dist/`):**
+  - `0` console errors, `0` exceptions, `0` failed network requests.
+  - All visible images loaded cleanly (`brokenImgs: []`).
+  - Language switcher (`id` -> `en` -> `id`) verified.
+  - Works filter (`ALL` = 6 -> `INTERACTIVE` = 2), `ProjectModal` open/close, empty Contact form validation (`role="alert"`), mobile hamburger drawer (`390×844`), and all 5 `https://wa.me/6281386979137?text=...` CTAs verified.
+  - Zero horizontal overflow (`overflowX: false`) at `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`, and `360×800`.

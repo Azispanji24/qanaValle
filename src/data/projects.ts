@@ -1,5 +1,7 @@
 import type { ProjectItem } from '@/types';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'ourgallery',
@@ -32,7 +34,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Built-in prefers-reduced-motion & adaptive motion controls',
       ],
     },
-    screenshot: `${import.meta.env.BASE_URL}projects/ourgallery.webp`,
+    screenshot: `${BASE}assets/portfolio/ourgallery.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar antarmuka OurGallery menampilkan bab Amalfi Sun & Azure Tides',
       en: 'Screenshot of OurGallery interface showcasing the Amalfi Sun & Azure Tides chapter',
@@ -42,7 +44,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Build Lokal Terverifikasi',
       en: 'Verified Local Build',
     },
-    yearNote: 'React + Motion',
+    yearNote: 'EXHIBITION / 01',
   },
   {
     id: 'aurabank',
@@ -75,7 +77,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Glassmorphic navigation bar with live status indicator',
       ],
     },
-    screenshot: `${import.meta.env.BASE_URL}projects/aura-bank.webp`,
+    screenshot: `${BASE}assets/portfolio/aura-bank.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website AuraBank menampilkan hero gelap dan kartu 3D Platinum Quantum',
       en: 'Screenshot of AuraBank website showing dark hero and 3D Platinum Quantum card',
@@ -86,7 +88,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Live Preview Tersedia',
       en: 'Live Preview Available',
     },
-    yearNote: 'Fintech Concept',
+    yearNote: 'EXHIBITION / 02',
   },
   {
     id: 'aura-ventures',
@@ -119,7 +121,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Responsive grid system tailored across viewports',
       ],
     },
-    screenshot: `${import.meta.env.BASE_URL}projects/aura-ventures.webp`,
+    screenshot: `${BASE}assets/portfolio/aura-ventures.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website Aura Ventures dengan tata letak editorial kontras tinggi',
       en: 'Screenshot of Aura Ventures website featuring high-contrast editorial layout',
@@ -130,7 +132,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Live Preview Tersedia',
       en: 'Live Preview Available',
     },
-    yearNote: 'Editorial Concept',
+    yearNote: 'EXHIBITION / 03',
   },
   {
     id: 'nexora-labs',
@@ -141,8 +143,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: 'Interactive Experience',
     },
     summary: {
-      id: 'Konsep website studio teknologi futuristik dengan visual bola wireframe 3D interaktif.',
-      en: 'Futuristic technology studio website concept featuring an interactive 3D wireframe sphere.',
+      id: 'Konsep website studio teknologi futuristik dengan visual wireframe geometris interaktif.',
+      en: 'Futuristic technology studio website concept featuring interactive geometric wireframe visuals.',
     },
     description: {
       id: 'Nexora Labs mengeksplorasi estetika dark-tech yang menggabungkan tipografi serif-sans kontras tinggi dengan objek wireframe geometris di hero section, matriks solusi 6 layanan, dan etalase studi kasus.',
@@ -163,7 +165,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Responsive dark-mode layout across screen sizes',
       ],
     },
-    screenshot: `${import.meta.env.BASE_URL}projects/nexora-labs.webp`,
+    screenshot: `${BASE}assets/portfolio/nexora-labs.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website Nexora Labs dengan latar gelap dan wireframe geometris',
       en: 'Screenshot of Nexora Labs website with dark backdrop and geometric wireframe',
@@ -174,7 +176,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Live Preview Tersedia',
       en: 'Live Preview Available',
     },
-    yearNote: 'Tech Studio Concept',
+    yearNote: 'EXHIBITION / 04',
   },
   {
     id: 'klipflow',
@@ -207,7 +209,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Focused dark studio interface with clear workflow feedback',
       ],
     },
-    screenshot: `${import.meta.env.BASE_URL}projects/klipflow.webp`,
+    screenshot: `${BASE}assets/portfolio/klipflow.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar aplikasi web KlipFlow AI Studio',
       en: 'Screenshot of KlipFlow AI Studio web application',
@@ -217,7 +219,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Build Lokal Terverifikasi',
       en: 'Verified Local Build',
     },
-    yearNote: 'Fullstack Web App',
+    yearNote: 'EXHIBITION / 05',
   },
   {
     id: 'azis-portfolio',
@@ -250,7 +252,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Direct links to published builds and developer profiles',
       ],
     },
-    screenshot: `${import.meta.env.BASE_URL}projects/portofolio-azis.webp`,
+    screenshot: `${BASE}assets/portfolio/portofolio-azis.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website portofolio Azis Panjo Creative Developer',
       en: 'Screenshot of Azis Panjo Creative Developer portfolio website',
@@ -260,6 +262,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Build Lokal Terverifikasi',
       en: 'Verified Local Build',
     },
-    yearNote: 'Creative Portfolio',
+    yearNote: 'EXHIBITION / 06',
   },
 ];
