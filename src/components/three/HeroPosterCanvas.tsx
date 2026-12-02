@@ -18,9 +18,9 @@ function isWebGLSupported(): boolean {
 }
 
 /**
- * Architectural 3D Perspective Stage for the Hero Poster.
- * Projects kinetic Signal Yellow monolith planes and crimson perspective beams
- * across a tilted ground plane — no generic spinning spheres.
+ * Architectural 3D Perspective Floor Stage for the Hero Poster.
+ * Projects Signal Yellow monolith floor stripes and subtle registration grid
+ * without placing vertical bars behind the QANAVALLE typography.
  */
 export default function HeroPosterCanvas({ ariaLabel }: HeroPosterCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -55,16 +55,14 @@ export default function HeroPosterCanvas({ ariaLabel }: HeroPosterCanvasProps) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 100);
-    camera.position.set(0, 1.35, isMobile ? 9.2 : 7.4);
+    camera.position.set(0, 1.35, isMobile ? 9.4 : 7.6);
 
-    // Stage Group
     const stageGroup = new THREE.Group();
     scene.add(stageGroup);
 
     // 1. Perspective Floor Projection Stripes (Signal Yellow #F5E900)
-    // Inspired by giant monolith letters casting dramatic angled floor bars toward viewer
     const floorGroup = new THREE.Group();
-    floorGroup.position.set(0, -1.65, 0);
+    floorGroup.position.set(0, -1.7, 0);
     floorGroup.rotation.x = -Math.PI / 2;
     stageGroup.add(floorGroup);
 
@@ -72,60 +70,31 @@ export default function HeroPosterCanvas({ ariaLabel }: HeroPosterCanvasProps) {
     const stripeMat = new THREE.MeshBasicMaterial({
       color: '#F5E900',
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
       side: THREE.DoubleSide,
     });
     const stripeGeos: THREE.PlaneGeometry[] = [];
-    const stripeMeshes: THREE.Mesh[] = [];
 
     for (let i = 0; i < stripeCount; i++) {
       const t = i / (stripeCount - 1) - 0.5;
-      const w = i % 2 === 0 ? 0.62 : 0.34;
-      const geo = new THREE.PlaneGeometry(w, 11.5);
+      const w = i % 2 === 0 ? 0.58 : 0.32;
+      const geo = new THREE.PlaneGeometry(w, 12.0);
       stripeGeos.push(geo);
       const mesh = new THREE.Mesh(geo, stripeMat);
-      mesh.position.set(t * 7.8, -1.8, 0);
-      mesh.rotation.z = t * 0.28;
+      mesh.position.set(t * 7.8, -1.9, 0);
+      mesh.rotation.z = t * 0.26;
       floorGroup.add(mesh);
-      stripeMeshes.push(mesh);
     }
 
-    // 2. Kinetic Architectural Frame Blades (Black Ink #111111 + Crimson Rim)
-    const bladeGeo = new THREE.BoxGeometry(0.08, 4.8, 0.08);
-    const bladeMat = new THREE.MeshBasicMaterial({
-      color: '#111111',
-      transparent: true,
-      opacity: 0.72,
-    });
-    const blades: THREE.Mesh[] = [];
-    const bladePositions = isMobile
-      ? [
-          [-2.8, 0.4, -1.2],
-          [2.8, 0.4, -1.2],
-        ]
-      : [
-          [-4.2, 0.4, -1.8],
-          [-2.4, 0.6, -2.6],
-          [2.4, 0.6, -2.6],
-          [4.2, 0.4, -1.8],
-        ];
-
-    bladePositions.forEach(([x, y, z]) => {
-      const b = new THREE.Mesh(bladeGeo, bladeMat);
-      b.position.set(x, y, z);
-      stageGroup.add(b);
-      blades.push(b);
-    });
-
-    // 3. Thin Registration Grid Wireframe on Floor
+    // 2. Subtle Horizon Registration Grid on Floor Only
     const gridHelper = new THREE.GridHelper(18, isMobile ? 12 : 20, '#111111', '#111111');
-    gridHelper.position.set(0, -1.64, 0);
+    gridHelper.position.set(0, -1.69, 0);
     const gridMaterials = Array.isArray(gridHelper.material)
       ? gridHelper.material
       : [gridHelper.material];
     gridMaterials.forEach((m) => {
       m.transparent = true;
-      m.opacity = 0.22;
+      m.opacity = 0.2;
     });
     stageGroup.add(gridHelper);
 
@@ -144,31 +113,26 @@ export default function HeroPosterCanvas({ ariaLabel }: HeroPosterCanvasProps) {
       const nextH = container.clientHeight || window.innerHeight;
       const mobileNow = nextW < 768;
       camera.aspect = nextW / nextH;
-      camera.position.z = mobileNow ? 9.2 : 7.4;
+      camera.position.z = mobileNow ? 9.4 : 7.6;
       camera.updateProjectionMatrix();
       renderer.setSize(nextW, nextH);
     };
     window.addEventListener('resize', handleResize);
 
-    const clock = new THREE.Clock();
     let frameId = 0;
 
     const animate = () => {
-      const t = clock.getElapsedTime();
       current.x += (target.x - current.x) * 0.055;
       current.y += (target.y - current.y) * 0.055;
 
       if (!prefersReducedMotion) {
-        stageGroup.rotation.y = current.x * 0.14;
-        stageGroup.rotation.x = current.y * 0.04;
-        blades.forEach((b, idx) => {
-          b.position.y = 0.4 + Math.sin(t * 0.9 + idx) * 0.14;
-        });
+        stageGroup.rotation.y = current.x * 0.12;
+        stageGroup.rotation.x = current.y * 0.035;
       }
 
-      camera.position.x = current.x * 0.45;
-      camera.position.y = 1.35 + current.y * 0.2;
-      camera.lookAt(0, -0.35, 0);
+      camera.position.x = current.x * 0.4;
+      camera.position.y = 1.35 + current.y * 0.18;
+      camera.lookAt(0, -0.4, 0);
 
       renderer.render(scene, camera);
 
@@ -186,8 +150,6 @@ export default function HeroPosterCanvas({ ariaLabel }: HeroPosterCanvasProps) {
 
       stripeGeos.forEach((g) => g.dispose());
       stripeMat.dispose();
-      bladeGeo.dispose();
-      bladeMat.dispose();
       gridHelper.geometry.dispose();
       gridMaterials.forEach((m) => m.dispose());
       renderer.dispose();
@@ -199,12 +161,11 @@ export default function HeroPosterCanvas({ ariaLabel }: HeroPosterCanvasProps) {
   }, [webglReady]);
 
   if (!webglReady) {
-    // Crisp CSS 3D perspective floor stripe fallback when WebGL is disabled
     return (
       <div
         aria-label={ariaLabel}
         role="img"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[42vh] overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[40vh] overflow-hidden"
         style={{ perspective: '680px' }}
       >
         <div
