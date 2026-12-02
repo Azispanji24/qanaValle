@@ -48,6 +48,93 @@ export const PROJECTS_DATA: ProjectItem[] = [
     yearNote: 'EXHIBITION / 01',
   },
   {
+    id: 'elkaafie-center',
+    title: 'El-Kaafie Center',
+    categoryKey: 'business',
+    categoryLabel: {
+      id: 'Konsultan Pendidikan',
+      en: 'Education Consultant',
+    },
+    summary: {
+      id: 'Platform web resmi El-Kaafie Center untuk persiapan kuliah Universitas Al-Azhar Mesir, Ma’had SMA & Yordania.',
+      en: 'Official Next.js web platform for El-Kaafie Center guiding students into Al-Azhar Cairo & Jordan universities.',
+    },
+    description: {
+      id: 'Platform web modern El-Kaafie Center ("Gerbang Resmi. Kuliah Timur Tengah.") yang menghadirkan pendaftaran Kelas Persiapan Bahasa Arab Markaz Tathwir, simulasi ujian Tahdid Mustawa & bimbingan Hadatsah Muadalah (99% kelulusan), informasi studi Mesir & Yordania, hingga pengurusan berkas & asrama Kairo.',
+      en: 'Modern web application for El-Kaafie Center featuring Markaz Tathwir Arabic preparation class registration, Tahdid Mustawa test simulation & Hadatsah Muadalah mentoring (99% pass rate), Egypt & Jordan study pathways, and integrated WhatsApp consultation.',
+    },
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    features: {
+      id: [
+        'Hero interaktif & etalase Program Persiapan Al-Azhar Mesir & Yordania',
+        'Alur pendaftaran Kelas Bahasa Arab Markaz Tathwir & simulasi Tahdid Mustawa',
+        'Statistik kelulusan, galeri kegiatan mahasiswa, dan halaman Artikel edukasi',
+        'Integrasi konsultasi langsung WhatsApp admin & tampilan responsif mobile',
+      ],
+      en: [
+        'Interactive hero & program showcase for Al-Azhar Egypt and Jordan pathways',
+        'Online Arabic Prep Class & Tahdid Mustawa exam simulation workflows',
+        'Outcome metrics, student gallery showcase, and admissions articles',
+        'Direct WhatsApp admin integration across desktop and mobile viewports',
+      ],
+    },
+    screenshot: `${BASE}assets/portfolio/elkaafie-center.webp`,
+    screenshotAlt: {
+      id: 'Tangkapan layar website El-Kaafie Center Gerbang Resmi Kuliah Timur Tengah',
+      en: 'Screenshot of El-Kaafie Center Middle East Education Consultancy website',
+    },
+    liveUrl: 'https://elkaafieedu-web.vercel.app/',
+    status: 'live',
+    statusLabel: {
+      id: 'Live Preview Tersedia',
+      en: 'Live Preview Available',
+    },
+    yearNote: 'EXHIBITION / 02',
+  },
+  {
+    id: 'dashboard-agen-villa',
+    title: 'Dashboard Agen Villa',
+    categoryKey: 'business',
+    categoryLabel: {
+      id: 'Dashboard Keuangan',
+      en: 'Finance Dashboard',
+    },
+    summary: {
+      id: 'Dasbor manajemen keuangan dan pemantauan multi-villa berbasis React, Recharts, dan sinkronisasi spreadsheet.',
+      en: 'Multi-villa finance intelligence & operations dashboard built with React, Recharts, and spreadsheet sync.',
+    },
+    description: {
+      id: 'Aplikasi web terpusat untuk pemilik & agen properti dalam memantau performa beberapa unit villa sekaligus: ringkasan pendapatan, beban operasional, piutang booking, grafik arus kas harian/mingguan/bulanan, ekspor laporan Excel, serta analisis keuangan AI.',
+      en: 'Centralized web dashboard enabling villa owners and agents to track multi-property performance: live revenue KPIs, operating expenses, outstanding bookings, daily/weekly/monthly cashflow charts, Excel exports, and AI financial insights.',
+    },
+    technologies: ['React 18', 'Vite', 'Tailwind CSS v4', 'Recharts', 'FastAPI'],
+    features: {
+      id: [
+        'Ringkasan KPI real-time & grafik perbandingan pendapatan vs pengeluaran (Recharts)',
+        'Filter multi-properti per unit villa beserta navigasi periode bulanan & tahunan',
+        'Modul Manajemen Villa, Daftar Transaksi, Pantau Pembayaran & Ekspor Excel',
+        'Kontrol akses peran (Owner & Staf Admin) dengan Analisis AI & Log Audit',
+      ],
+      en: [
+        'Real-time KPI cards & interactive revenue vs expense charts (Recharts)',
+        'Multi-villa selector with monthly and yearly period navigation',
+        'Villa Management, Transactions, Payment Tracking & Excel Report exports',
+        'Role-based access control (Owner & Admin Staff) with AI Insights & Audit Logs',
+      ],
+    },
+    screenshot: `${BASE}assets/portfolio/dashboard-villa-agen.webp`,
+    screenshotAlt: {
+      id: 'Tangkapan layar antarmuka Dashboard Agen Villa menampilkan ringkasan keuangan dan grafik performa',
+      en: 'Screenshot of Dashboard Agen Villa showing financial overview KPIs and analytics chart',
+    },
+    status: 'verified-local',
+    statusLabel: {
+      id: 'Build Lokal Terverifikasi',
+      en: 'Verified Local Build',
+    },
+    yearNote: 'EXHIBITION / 03',
+  },
+  {
     id: 'aurabank',
     title: 'AuraBank',
     categoryKey: 'business',
@@ -89,7 +176,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Live Preview Tersedia',
       en: 'Live Preview Available',
     },
-    yearNote: 'EXHIBITION / 02',
+    yearNote: 'EXHIBITION / 04',
   },
   {
     id: 'aura-ventures',
@@ -133,7 +220,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       id: 'Live Preview Tersedia',
       en: 'Live Preview Available',
     },
-    yearNote: 'EXHIBITION / 03',
+    yearNote: 'EXHIBITION / 05',
   },
   {
     id: 'nexora-labs',
@@ -176,93 +263,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     statusLabel: {
       id: 'Live Preview Tersedia',
       en: 'Live Preview Available',
-    },
-    yearNote: 'EXHIBITION / 04',
-  },
-  {
-    id: 'elkaafie-center',
-    title: 'El Kaafie Center',
-    categoryKey: 'business',
-    categoryLabel: {
-      id: 'Konsultan Pendidikan',
-      en: 'Education Consultant',
-    },
-    summary: {
-      id: 'Website resmi lembaga konsultan pendidikan Timur Tengah & kelas persiapan masuk Universitas Al-Azhar Mesir.',
-      en: 'Official portal for a Middle East education consultancy specializing in Al-Azhar University Cairo preparation.',
-    },
-    description: {
-      id: 'Portal web El Kaafie Center yang memfasilitasi pendaftaran Kelas Persiapan Bahasa Arab online, bimbingan ujian Tahdid Mustawa / Markaz Tatwir Universitas Al-Azhar Kairo, konsultasi studi ke Yordania, pemberkasan OIAA & visa, hingga kanal artikel dan galeri kegiatan.',
-      en: 'Official digital presence for El Kaafie Center featuring online Arabic preparation classes, Al-Azhar Cairo Tahdid Mustawa test guidance, Jordan university study programs, document/visa assistance, educational articles, and student gallery.',
-    },
-    technologies: ['WordPress', 'Custom Theme', 'Responsive UI', 'WhatsApp Integration'],
-    features: {
-      id: [
-        'Etalase Program Kelas Persiapan Bahasa Arab & Jalur Markaz Tatwir',
-        'Alur informasi pendaftaran, pemberkasan OIAA, visa, dan keberangkatan Kairo',
-        'Kanal Artikel panduan studi Timur Tengah & Galeri kegiatan',
-        'Tautan konsultasi langsung & responsif lintas perangkat',
-      ],
-      en: [
-        'Structured showcase for Arabic Prep Classes & Markaz Tatwir pathway',
-        'Step-by-step admissions, document handling, visa & departure guidance',
-        'Middle East study articles hub & student activity gallery',
-        'Direct WhatsApp consultation integration across viewports',
-      ],
-    },
-    screenshot: `${BASE}assets/portfolio/elkaafie-center.webp`,
-    screenshotAlt: {
-      id: 'Tangkapan layar website El Kaafie Center Konsultan Pendidikan Timur Tengah',
-      en: 'Screenshot of El Kaafie Center Middle East education consultancy website',
-    },
-    liveUrl: 'https://elkaafieedu.com/',
-    status: 'live',
-    statusLabel: {
-      id: 'Live Preview Tersedia',
-      en: 'Live Preview Available',
-    },
-    yearNote: 'EXHIBITION / 05',
-  },
-  {
-    id: 'dashboard-villa-agen',
-    title: 'Dashboard Villa Agen',
-    categoryKey: 'business',
-    categoryLabel: {
-      id: 'Dashboard Keuangan',
-      en: 'Finance Dashboard',
-    },
-    summary: {
-      id: 'Dasbor manajemen keuangan dan pemantauan multi-villa berbasis React, Recharts, dan sinkronisasi spreadsheet.',
-      en: 'Multi-villa finance intelligence & operations dashboard built with React, Recharts, and spreadsheet sync.',
-    },
-    description: {
-      id: 'Aplikasi web terpusat untuk pemilik & agen properti dalam memantau performa beberapa unit villa sekaligus: ringkasan pendapatan, beban operasional, piutang booking, grafik arus kas harian/mingguan/bulanan, ekspor laporan Excel, serta analisis keuangan AI.',
-      en: 'Centralized web dashboard enabling villa owners and agents to track multi-property performance: live revenue KPIs, operating expenses, outstanding bookings, daily/weekly/monthly cashflow charts, Excel exports, and AI financial insights.',
-    },
-    technologies: ['React 18', 'Vite', 'Tailwind CSS v4', 'Recharts', 'FastAPI'],
-    features: {
-      id: [
-        'Ringkasan KPI real-time & grafik perbandingan pendapatan vs pengeluaran (Recharts)',
-        'Filter multi-properti per unit villa beserta navigasi periode bulanan & tahunan',
-        'Modul Manajemen Villa, Daftar Transaksi, Pantau Pembayaran & Ekspor Excel',
-        'Kontrol akses peran (Owner & Staf Admin) dengan Analisis AI & Log Audit',
-      ],
-      en: [
-        'Real-time KPI cards & interactive revenue vs expense charts (Recharts)',
-        'Multi-villa selector with monthly and yearly period navigation',
-        'Villa Management, Transactions, Payment Tracking & Excel Report exports',
-        'Role-based access control (Owner & Admin Staff) with AI Insights & Audit Logs',
-      ],
-    },
-    screenshot: `${BASE}assets/portfolio/dashboard-villa-agen.webp`,
-    screenshotAlt: {
-      id: 'Tangkapan layar antarmuka Dashboard Villa Agen menampilkan ringkasan keuangan dan grafik performa',
-      en: 'Screenshot of Dashboard Villa Agen showing financial overview KPIs and analytics chart',
-    },
-    status: 'verified-local',
-    statusLabel: {
-      id: 'Build Lokal Terverifikasi',
-      en: 'Verified Local Build',
     },
     yearNote: 'EXHIBITION / 06',
   },
