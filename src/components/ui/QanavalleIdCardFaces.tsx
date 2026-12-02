@@ -33,11 +33,11 @@ export function QanavalleCardFront({ lang }: CardFaceProps) {
         </div>
       </div>
 
-      {/* Deadpool close-up character framed proportionally inside the card */}
-      <div className="pointer-events-none relative z-10 -mt-1 flex flex-1 items-end justify-center overflow-hidden px-1">
+      {/* Deadpool close-up character filling edge-to-edge left & right inside card */}
+      <div className="pointer-events-none relative z-10 -mt-1 flex flex-1 items-end justify-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-x-4 bottom-0 top-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.55)_0%,transparent_70%)] blur-md"
+          className="absolute inset-x-2 bottom-0 top-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(17,17,17,0.55)_0%,transparent_70%)] blur-md"
         />
         <img
           src={CHARACTER_SRC}
@@ -45,7 +45,7 @@ export function QanavalleCardFront({ lang }: CardFaceProps) {
           width={736}
           height={725}
           draggable={false}
-          className="relative z-10 max-h-full w-[94%] object-contain object-bottom drop-shadow-[0_10px_18px_rgba(17,17,17,0.85)]"
+          className="relative z-10 h-auto w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(17,17,17,0.85)]"
         />
       </div>
 
