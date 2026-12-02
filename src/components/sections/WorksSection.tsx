@@ -16,13 +16,16 @@ export function WorksSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(PROJECTS_DATA[0].id);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
-  const filters: { key: ProjectCategoryKey; label: string }[] = [
+  const allFilters: { key: ProjectCategoryKey; label: string }[] = [
     { key: 'all', label: t.works.filterAll },
     { key: 'interactive', label: t.works.filterInteractive },
     { key: 'business', label: t.works.filterBusiness },
     { key: 'landing', label: t.works.filterLanding },
     { key: 'portfolio', label: t.works.filterPortfolio },
   ];
+  const filters = allFilters.filter(
+    (f) => f.key === 'all' || PROJECTS_DATA.some((p) => p.categoryKey === f.key)
+  );
 
   const visibleProjects =
     selectedCategory === 'all'
