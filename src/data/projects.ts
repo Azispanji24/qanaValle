@@ -32,7 +32,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Built-in prefers-reduced-motion & adaptive motion controls',
       ],
     },
-    screenshot: '/projects/ourgallery.webp',
+    screenshot: `${import.meta.env.BASE_URL}projects/ourgallery.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar antarmuka OurGallery menampilkan bab Amalfi Sun & Azure Tides',
       en: 'Screenshot of OurGallery interface showcasing the Amalfi Sun & Azure Tides chapter',
@@ -75,7 +75,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Glassmorphic navigation bar with live status indicator',
       ],
     },
-    screenshot: '/projects/aura-bank.webp',
+    screenshot: `${import.meta.env.BASE_URL}projects/aura-bank.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website AuraBank menampilkan hero gelap dan kartu 3D Platinum Quantum',
       en: 'Screenshot of AuraBank website showing dark hero and 3D Platinum Quantum card',
@@ -119,7 +119,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Responsive grid system tailored across viewports',
       ],
     },
-    screenshot: '/projects/aura-ventures.webp',
+    screenshot: `${import.meta.env.BASE_URL}projects/aura-ventures.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website Aura Ventures dengan tata letak editorial kontras tinggi',
       en: 'Screenshot of Aura Ventures website featuring high-contrast editorial layout',
@@ -163,7 +163,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Responsive dark-mode layout across screen sizes',
       ],
     },
-    screenshot: '/projects/nexora-labs.webp',
+    screenshot: `${import.meta.env.BASE_URL}projects/nexora-labs.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website Nexora Labs dengan latar gelap dan wireframe geometris',
       en: 'Screenshot of Nexora Labs website with dark backdrop and geometric wireframe',
@@ -207,7 +207,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Focused dark studio interface with clear workflow feedback',
       ],
     },
-    screenshot: '/projects/klipflow.webp',
+    screenshot: `${import.meta.env.BASE_URL}projects/klipflow.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar aplikasi web KlipFlow AI Studio',
       en: 'Screenshot of KlipFlow AI Studio web application',
@@ -250,7 +250,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         'Direct links to published builds and developer profiles',
       ],
     },
-    screenshot: '/projects/portofolio-azis.webp',
+    screenshot: `${import.meta.env.BASE_URL}projects/portofolio-azis.webp`,
     screenshotAlt: {
       id: 'Tangkapan layar website portofolio Azis Panjo Creative Developer',
       en: 'Screenshot of Azis Panjo Creative Developer portfolio website',
