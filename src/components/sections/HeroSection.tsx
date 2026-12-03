@@ -92,8 +92,16 @@ export function HeroSection() {
 
       {/* RIGHT COLUMN DESKTOP/TABLET (md+): Top-anchored Hanging QANAVALLE Lanyard ID Card */}
       {!badgeMetrics.isMobile && (
-        <div className="pointer-events-none absolute inset-x-0 top-14 z-30 mx-auto hidden w-full max-w-7xl justify-end px-5 sm:px-7 md:flex lg:px-8">
-          <div className="pointer-events-auto w-full md:w-[41.666667%] lg:w-[33.333333%]">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.72, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute inset-x-0 top-14 z-30 mx-auto hidden w-full max-w-7xl justify-end px-5 sm:px-7 md:flex lg:px-8"
+        >
+          <div
+            data-cursor="DRAG"
+            className="pointer-events-auto w-full md:w-[41.666667%] lg:w-[33.333333%]"
+          >
             <LanyardBadge
               cardWidth={badgeMetrics.cardWidth}
               height={badgeMetrics.height}
@@ -106,14 +114,14 @@ export function HeroSection() {
               back={<QanavalleCardBack lang={lang} />}
             />
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* Main Poster Stage — Balanced Inset Width QANAVALLE Lockup + Content / Hanging ID Card */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-8 pt-6 sm:px-7 md:justify-start md:pt-20 lg:px-8 lg:pb-10 lg:pt-24 xl:pt-28">
-        {/* TOP TITLE: QANAVALLE scaled generously with clean left & right breathing room */}
+        {/* TOP TITLE: QANAVALLE with cinematic opening reveal + cursor parallax */}
         <div
-          className="relative z-10 w-full"
+          className="relative z-10 w-full overflow-hidden py-1"
           style={{
             transform: prefersReducedMotion
               ? undefined
@@ -121,12 +129,15 @@ export function HeroSection() {
             transition: 'transform 160ms ease-out',
           }}
         >
-          <div
+          <motion.div
             aria-label="QANAVALLE"
+            initial={prefersReducedMotion ? false : { y: '90%', opacity: 0 }}
+            animate={{ y: '0%', opacity: 1 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="w-full select-none text-center font-poster text-[20.5vw] leading-[0.8] tracking-[-0.025em] text-[#F5E900] uppercase drop-shadow-[0_6px_0_rgba(17,17,17,0.4)] sm:text-[19.5vw] md:text-left md:text-[18.5vw] md:drop-shadow-[0_10px_0_rgba(17,17,17,0.4)] lg:text-[18vw] xl:text-[15.25rem]"
           >
             QANAVALLE
-          </div>
+          </motion.div>
         </div>
 
         <div className="relative z-20 mt-3 w-full sm:mt-4 md:mt-5">
@@ -134,9 +145,9 @@ export function HeroSection() {
             {/* LEFT COLUMN: centered on mobile (<768px), flush-left aligned with Q on tablet/desktop */}
             <div className="order-1 flex flex-col items-center text-center md:col-span-7 md:items-start md:text-left lg:col-span-8">
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.58, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-flex max-w-full items-center border-2 border-[#111111] bg-[#111111] px-3 py-1.5 shadow-[5px_5px_0_#F5E900] sm:px-4 sm:py-2 md:shadow-[6px_6px_0_#F5E900]"
               >
                 <h1 className="whitespace-nowrap font-poster text-[8.8vw] leading-[0.88] tracking-[-0.015em] text-[#F4F0E8] uppercase sm:text-[7.4vw] md:text-[4.8vw] lg:text-[5.2vw] xl:text-[4.4rem]">
@@ -165,9 +176,9 @@ export function HeroSection() {
 
               {/* Single-Line Editorial Poster Copy Block */}
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.18 }}
+                transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="mx-auto mt-5 w-full max-w-full border-2 border-[#111111] bg-[#F4F0E8] px-3.5 py-2.5 text-[#111111] shadow-[5px_5px_0_#111111] sm:mt-6 sm:w-fit sm:px-5 sm:py-3 md:mx-0 md:px-3.5 lg:px-5"
               >
                 <p className="text-center font-display text-[13px] font-bold leading-snug tracking-tight text-[#111111] sm:whitespace-nowrap sm:text-[13.5px] md:text-left md:text-[10.8px] lg:text-[14.5px] xl:text-[16px]">
@@ -176,14 +187,15 @@ export function HeroSection() {
               </motion.div>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.26 }}
+                transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-4 flex w-full flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:gap-4 md:mt-6 md:justify-start"
               >
                 <PosterButton
                   href="#contact"
                   variant="yellow"
+                  data-cursor="START"
                   className="min-h-[44px] px-3.5 py-2.5 text-[11px] sm:px-6 sm:py-3.5 sm:text-xs"
                 >
                   <span>{t.hero.primaryCta}</span>
@@ -192,6 +204,7 @@ export function HeroSection() {
                 <PosterButton
                   href="#works"
                   variant="paper"
+                  data-cursor="WORKS"
                   className="min-h-[44px] px-3.5 py-2.5 text-[11px] sm:px-6 sm:py-3.5 sm:text-xs"
                 >
                   <span>{t.hero.secondaryCta}</span>
@@ -211,9 +224,9 @@ export function HeroSection() {
       {/* Brutalist Signal Yellow Kinetic Marquee Tape */}
       <div
         aria-hidden="true"
-        className="relative z-20 overflow-hidden border-y-2 border-[#111111] bg-[#F5E900] py-2.5 text-[#111111] sm:py-3"
+        className="group relative z-20 overflow-hidden border-y-2 border-[#111111] bg-[#F5E900] py-2.5 text-[#111111] sm:py-3"
       >
-        <div className="animate-marquee flex w-max items-center gap-10 font-poster text-lg tracking-wider uppercase sm:text-2xl">
+        <div className="animate-marquee flex w-max items-center gap-10 font-poster text-lg tracking-wider uppercase group-hover:[animation-play-state:paused] sm:text-2xl">
           {[...t.hero.marqueeItems, ...t.hero.marqueeItems].map((item, idx) => (
             <span key={`${item}-${idx}`} className="inline-flex items-center gap-10">
               <span>{item}</span>

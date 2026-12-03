@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { useLanguage } from '@/i18n/context';
+import { CustomCursor } from '@/components/ui/CustomCursor';
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { Navbar } from '@/components/layout/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
@@ -20,6 +21,7 @@ function AppShell() {
       <a href="#main-content" className="skip-link">
         {t.a11y.skipToContent}
       </a>
+      <CustomCursor />
       <ScrollProgressBar />
       <Navbar />
       <main id="main-content">

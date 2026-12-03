@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Copy, MessageCircle, Send } from 'lucide-react';
 import { useLanguage } from '@/i18n/context';
 import {
@@ -6,10 +7,12 @@ import {
   buildWhatsAppUrl,
   formatInquiryWhatsAppMessage,
 } from '@/utils/whatsapp';
+import { KineticHeadline, RevealBlock } from '@/components/ui/MotionPrimitives';
 import { PosterButton } from '@/components/ui/PosterButton';
 
 export function ContactSection() {
   const { lang, t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
 
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -78,69 +81,81 @@ export function ContactSection() {
               </div>
 
               <h2 className="mt-5 font-poster text-6xl leading-[0.86] tracking-[-0.02em] text-[#F4F0E8] uppercase sm:text-8xl lg:text-[6.75rem]">
-                <span className="block">{t.contact.headlineLine1}</span>
-                <span className="block text-[#F5E900]">{t.contact.headlineLine2}</span>
-                <span className="block">{t.contact.headlineLine3}</span>
+                <span className="block">
+                  <KineticHeadline text={t.contact.headlineLine1} delay={0} />
+                </span>
+                <span className="block text-[#F5E900]">
+                  <KineticHeadline text={t.contact.headlineLine2} delay={0.08} />
+                </span>
+                <span className="block">
+                  <KineticHeadline text={t.contact.headlineLine3} delay={0.16} />
+                </span>
               </h2>
 
-              <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-[#F4F0E8]/90">
-                {t.contact.subtitle}
-              </p>
+              <RevealBlock delay={0.14}>
+                <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-[#F4F0E8]/90">
+                  {t.contact.subtitle}
+                </p>
+              </RevealBlock>
             </div>
 
             {/* Direct WhatsApp Box */}
-            <div className="mt-10 border-2 border-[#111111] bg-[#111111] p-6 shadow-[6px_6px_0_#F5E900]">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#F5E900] uppercase">
-                  {t.contact.whatsappDirectLabel}
-                </span>
-                <div aria-hidden="true" className="h-4 w-20 poster-barcode text-[#F4F0E8]/70" />
-              </div>
+            <RevealBlock delay={0.18}>
+              <div className="mt-10 border-2 border-[#111111] bg-[#111111] p-6 shadow-[6px_6px_0_#F5E900] transition-shadow duration-300 hover:shadow-[9px_9px_0_#F5E900]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#F5E900] uppercase">
+                    {t.contact.whatsappDirectLabel}
+                  </span>
+                  <div aria-hidden="true" className="h-4 w-20 poster-barcode text-[#F4F0E8]/70" />
+                </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <span className="font-poster text-3xl tracking-wide text-[#F4F0E8] sm:text-4xl">
-                  {QANAVALLE_WHATSAPP_DISPLAY}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopyNumber}
-                  className="inline-flex items-center gap-1.5 border border-[#F4F0E8]/30 px-3 py-1.5 font-mono text-xs font-bold text-[#F4F0E8] uppercase transition-colors hover:border-[#F5E900] hover:text-[#F5E900]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#F5E900]" aria-hidden="true" />
-                      <span className="text-[#F5E900]">{t.contact.copiedNumber}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{t.contact.copyNumber}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-poster text-3xl tracking-wide text-[#F4F0E8] sm:text-4xl">
+                    {QANAVALLE_WHATSAPP_DISPLAY}
+                  </span>
+                  <motion.button
+                    type="button"
+                    onClick={handleCopyNumber}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 border border-[#F4F0E8]/30 px-3 py-1.5 font-mono text-xs font-bold text-[#F4F0E8] uppercase transition-colors hover:border-[#F5E900] hover:text-[#F5E900]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#F5E900]" aria-hidden="true" />
+                        <span className="text-[#F5E900]">{t.contact.copiedNumber}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t.contact.copyNumber}</span>
+                      </>
+                    )}
+                  </motion.button>
+                </div>
 
-              <div className="mt-5">
-                <PosterButton
-                  href={buildWhatsAppUrl(undefined, lang)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="yellow"
-                  className="w-full"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>{t.contact.whatsappDirectBtn}</span>
-                </PosterButton>
+                <div className="mt-5">
+                  <PosterButton
+                    href={buildWhatsAppUrl(undefined, lang)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="yellow"
+                    data-cursor="CHAT"
+                    className="w-full"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>{t.contact.whatsappDirectBtn}</span>
+                  </PosterButton>
+                </div>
               </div>
-            </div>
+            </RevealBlock>
           </div>
 
           {/* Functional WhatsApp Brief Builder */}
-          <div className="lg:col-span-6">
+          <RevealBlock className="lg:col-span-6" delay={0.12}>
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border-2 border-[#111111] bg-[#111111] p-6 shadow-[8px_8px_0_#111111] sm:p-9"
+              className="border-2 border-[#111111] bg-[#111111] p-6 shadow-[8px_8px_0_#111111] transition-shadow duration-300 focus-within:shadow-[10px_10px_0_#F5E900] sm:p-9"
             >
               <div className="border-b border-[#F4F0E8]/15 pb-4">
                 <h3 className="font-poster text-3xl tracking-wide text-[#F5E900] uppercase">
@@ -264,13 +279,13 @@ export function ContactSection() {
               </div>
 
               <div className="mt-7">
-                <PosterButton type="submit" variant="yellow" className="w-full sm:w-auto">
+                <PosterButton type="submit" variant="yellow" data-cursor="SEND" className="w-full sm:w-auto">
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.submitCta}</span>
                 </PosterButton>
               </div>
             </form>
-          </div>
+          </RevealBlock>
         </div>
       </div>
     </section>

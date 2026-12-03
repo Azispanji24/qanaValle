@@ -38,7 +38,7 @@ const VARIANT_MAP: Record<Variant, string> = {
 };
 
 /**
- * Magnetic brutalist poster CTA button adapted from 21st.dev Magnetic Button pattern.
+ * Magnetic brutalist poster CTA button with spring feedback and micro-glide hover sweep.
  */
 export function PosterButton({
   variant = 'yellow',
@@ -63,7 +63,7 @@ export function PosterButton({
   };
 
   const classes = cn(
-    'inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] uppercase transition-colors duration-200 active:translate-y-0.5',
+    'group/btn relative inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] uppercase transition-all duration-200 [&>svg]:transition-transform [&>svg]:duration-200 group-hover/btn:[&>svg]:translate-x-0.5',
     VARIANT_MAP[variant],
     className
   );
@@ -73,8 +73,9 @@ export function PosterButton({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{ x: offset.x, y: offset.y }}
-      transition={{ type: 'spring', stiffness: 280, damping: 20, mass: 0.5 }}
+      animate={prefersReducedMotion ? undefined : { x: offset.x, y: offset.y }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 20, mass: 0.5 }}
       className="inline-block"
     >
       {'href' in rest && rest.href !== undefined ? (
